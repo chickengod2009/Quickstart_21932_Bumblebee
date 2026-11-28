@@ -24,10 +24,18 @@ public class ShooterCamDistTest {
 
     public static double targetVel;
     public static double targetVel2;
+    private static int tag;
 
     static double[] stepSizes = {50.0, 10.0, 1.0, 0.5, 0.05, .005, .0005};
 
     static int stepIndex = 1;
+
+    private static int getTag() {
+        if (webcam.getLatestDetections() > -1) {
+            tag = webcam.getLatestDetections();
+        }
+        return tag;
+    }
 
 
 
@@ -82,13 +90,16 @@ public class ShooterCamDistTest {
         // set velocity
         Flywheel1.setVelocity(targetVel);
         Flywheel2.setVelocity(targetVel2);
+        getTag();
 
         double currentVel = Flywheel2.getVelocity();
         double error = targetVel - currentVel;
 
-        master.getOpMode().telemetry.addData("April Tag", webcam.getLatestDetections());
-        master.getOpMode().telemetry.addData("Distance", webcam.getTagPose(webcam.getLatestDetections()));
+        master.getOpMode().telemetry.addData("April Tag", getTag());
+        master.getOpMode().telemetry.addData("Distance", webcam.getTagPose(getTag()));
         master.getOpMode().telemetry.addData("Active:", webcam.isActive());
+        master.getOpMode().telemetry.addData("Stream frames", webcam.getStreamFrameCount());
+        master.getOpMode().telemetry.addData("Camera state", webcam.getCameraState());
         master.getOpMode().telemetry.addLine("-------------------");
         master.getOpMode().telemetry.addData("Target Velocity", targetVel);
         master.getOpMode().telemetry.addData("Current Velocity", currentVel);
