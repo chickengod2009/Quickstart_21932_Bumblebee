@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
 import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.CommonPaths;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.DrivetrainPedro;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -74,8 +75,8 @@ public class TeleopFunctions {
     intake.setAllPower(0);
     shooter.setOverloadPollen(pollenvectoconf.pollen);
     shooter.setOverloadNectar(pollenvectoconf.nectar);
-    TeleopFunctions.drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
-    TeleopFunctions.drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
+    drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
+    drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
       state = STATE.DRIVING;
     }
@@ -88,15 +89,15 @@ public class TeleopFunctions {
         driveSpeed = 1;
 
 //      ------SHOOTING------
-        if (master.getOpMode().gamepad1.leftTriggerWasPressed()) {
+        if (master.getOpMode().gamepad1.left_bumper) {
           cam.resumeStream();
           squinting.correctChuddedAim();
         }
-        if (master.getOpMode().gamepad1.leftTriggerWasReleased()) {
+        if (master.getOpMode().gamepad1.left_bumper) {
           cam.stopStream();
         }
 
-        if (master.getOpMode().gamepad1.right_trigger > .5) {
+        if (master.getOpMode().gamepad1.right_bumper) {
           shooter.activate();
           telemetryManager.addLine("Activated");
         }
@@ -115,12 +116,10 @@ public class TeleopFunctions {
 
 
 //       ------INTAKE------
-        if (master.getOpMode().gamepad1.right_bumper) {
+        if (master.getOpMode().gamepad1.left_trigger >= .5) {
           intake.setAllPower(Intake.intakeSpeed);
         }
-        if (master.getOpMode().gamepad1.left_bumper) {
-          intake.setAllPower(0);
-        }
+
 
 //      ------EJECT------
         if (master.getOpMode().gamepad2.a) {
@@ -152,7 +151,7 @@ public class TeleopFunctions {
     drive.update();
     intake.update();
     shooter.update();
-    follower.update();
+    //follower.update();
 
 //  ------TELEMETRY------
     master.getOpMode().telemetry.addData("STATE", state);

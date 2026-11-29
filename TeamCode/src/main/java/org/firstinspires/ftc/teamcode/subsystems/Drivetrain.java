@@ -46,8 +46,8 @@ public class Drivetrain implements UtilityObject, DefaultUpdate {
      * Call every loop.
      */
     public void setDrive(double x, double y) {
-        this.x  = deadband(x);
-        this.y  = deadband(y);
+        this.x  = (x);
+        this.y  = (y);
 
     }
 
@@ -59,8 +59,8 @@ public class Drivetrain implements UtilityObject, DefaultUpdate {
     int lastPriority =0;
     public final int drivePrior=5;
     public void setAimTurn(double turn, int priority) {
-        if (Double.isNaN(turn)) return;
-        if(priority == drivePrior) turn =deadband(turn);
+        //if (Double.isNaN(turn)) return;
+        //if(priority == drivePrior) turn =(turn);
         if(lastPriority< priority) {
             this.rx = turn;
             lastPriority=priority;

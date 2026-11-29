@@ -1,13 +1,14 @@
 package org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.DrivetrainPedro;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 
 public class Squinting {
     Webcam webcam;
     Drivetrain drive;
     private double bearingRange = 10, correctionSpeed = 1, pitchRange = 10, speedThresh;
-    private int tagID;
+    private int tagID =0;
 
 
     public boolean isActive(){
