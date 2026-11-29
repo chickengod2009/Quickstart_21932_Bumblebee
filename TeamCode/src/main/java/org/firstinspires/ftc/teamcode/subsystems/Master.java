@@ -5,16 +5,15 @@ import androidx.annotation.NonNull;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.control.ShootyBrain;
+import org.firstinspires.ftc.teamcode.control.field.Field;
 import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
 import org.firstinspires.ftc.teamcode.control.log.Loggable;
 import org.firstinspires.ftc.teamcode.control.functionality.Testable;
@@ -413,20 +412,24 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
 
 
     private Pose closestRedSeesaw(Pose pose){
-
-      throw new RuntimeException("TODO!!");
+      double distance_bottom = pose.distance(Field.redGoalBottom);
+      double distance_top = pose.distance(Field.redGoalTop);
+      return (distance_top <= distance_bottom) ? Field.redGoalTop : Field.redGoalBottom;
 
     }
 
     private Pose closestBlueSeesaw(Pose pose){
 
-      throw new RuntimeException("TODO!!");
+      double distance_bottom = pose.distance(Field.blueGoalBottom);
+      double distance_top = pose.distance(Field.blueGoalTop);
+      return (distance_top <= distance_bottom) ? Field.blueGoalTop : Field.blueGoalBottom;
+
 
     }
 
-    public Pose closestSeesaw(Master.TeamColor color, Pose pose){
+    private Pose closestSeesaw(Pose pose){
 
-      switch(color){
+      switch(Master.color){
         case RED:
           return closestRedSeesaw(pose);
         case BLUE:
@@ -438,15 +441,15 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
 
     }
 
-    public Pose closestFlower(Pose pose){
+    private Pose closestFlower(Pose pose){
 
       throw Master.TODO();
     }
 
-    public Pose closestTarget(Master.TeamColor color, Pose pose){
+    public Pose closestTargetPose(Pose pose){
       switch (this){
         case SEESAW:
-          return closestSeesaw(color, pose);
+          return closestSeesaw(pose);
         case FLOWERS:
           return closestFlower(pose);
         default: throw Master.TODO();

@@ -31,17 +31,17 @@ public class Field {
     public static PoseBody[] all(){
         throw Master.TODO();
     }
-    public static Pose redGoalTop(){
-        throw new RuntimeException("Todo!!");
-    }
-    public static Pose redGoalBottom(){
-        throw new RuntimeException("Todo!!");
-    }
-    public static Pose blueGoalTop(){
-        throw new RuntimeException("Todo!!");
-    }
-    public static Pose blueGoalBottom(){
-        throw new RuntimeException("Todo!!");
+    public static final Pose redGoalTop =
+         new Pose(58,91);
+    public static final Pose redGoalBottom =
+            new Pose(58,50);
+    public static final Pose blueGoalTop =
+            new Pose(84,91);
+    public static final Pose blueGoalBottom =
+            new Pose(84,50);
+
+    public static void l(Pose po){
+        po.invert();
     }
 
 }

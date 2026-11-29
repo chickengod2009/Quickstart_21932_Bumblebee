@@ -13,9 +13,11 @@ import com.pedropathing.utils.Timer;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.branch;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
+import org.firstinspires.ftc.teamcode.control.field.Field;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
@@ -96,40 +98,49 @@ public class CommonPaths {
         shootTimer = new Timer();
         squinting = master.getSquinter();
 
-        witchWichGoalRed = new LinkedHashMap<>();
-        witchWichGoalRed.put(
-                () -> {
-                    if(squinting.seeID() >= 0 || failedAttempts >=5){
-                        failedAttempts=0;
-                        return true;
-                    }
-                    return false;
-                },
-                drainBalls
-        );
-        witchWichGoalRed.put(
-                () -> {
-                    if( squinting.seeID() <= -1){
-                        failedAttempts++;
-                        return true;
-                    }
-                    return false;
-                }, sequential(goToNextGoal(), branch(witchWichGoalRed))
 
-        );
 
 
     }
+    Pos target = Pos.ELSE;
+    Timer pathTimer = new Timer();
 
     Command goToNextGoal() {
-        if (this.position == Pos.ShootingFar) {
-            this.position = Pos.ShootingClose;
-            return (Master.getTeam() == Master.TeamColor.RED) ? followLazy(this::toScore1Red) : followLazy(this::toScore1Blue);
+        return Command.build().setStart(() -> {
+            if (this.position == Pos.ShootingFar) {
+                this.target = Pos.ShootingClose;
+                follower.follow((Master.getTeam() == Master.TeamColor.RED) ? (specialTopRed()) : specialTopBlue());
 
-        }else{
-            this.position = Pos.ShootingFar;
-            return (Master.getTeam() == Master.TeamColor.RED) ?  followLazy(this::toScore2Red) : followLazy(this::toScore2Blue);
-        }
+            }else{
+                this.target = Pos.ShootingFar;
+                 follower.follow((Master.getTeam() == Master.TeamColor.RED) ?  specialBottomRed() : specialBottomBlue());
+            }
+            pathTimer.reset();
+        }).setDone(
+                () -> !follower.isBusy()
+        ).raceWith(
+                Commands.waitUntil(() -> pathTimer.seconds() >= 10)
+        ).setEnd(
+                (end) -> {
+                    switch (end){
+                        case NATURALLY: this.position = this.target; break;
+                        case SUSPENDED:
+                        case INTERRUPTED:
+                            follower.stop();
+                            break;
+                    }
+                }
+        ).unless(
+                () -> this.position != Pos.ShootingClose && this.position != Pos.ShootingFar
+        );
+//        if (this.position == Pos.ShootingFar) {
+//            this.position = Pos.ShootingClose;
+//            return (Master.getTeam() == Master.TeamColor.RED) ? followLazy(this::toScore1Red) : followLazy(this::toScore1Blue);
+//
+//        }else{
+//            this.position = Pos.ShootingFar;
+//            return (Master.getTeam() == Master.TeamColor.RED) ?  followLazy(this::toScore2Red) : followLazy(this::toScore2Blue);
+//        }
     }
 
     Command drainBalls = Command.build()
@@ -184,6 +195,59 @@ public class CommonPaths {
     private Path gardenShootBlue() {
         return path(toGardenBlue(), fromGardenBlue());
     }
+
+    private Path specialTopBlue(){
+        Pose cp1 = new Pose(110, 10);
+        Pose cp2 = new Pose(141, 82);
+        Pose cp3 = new Pose(108,104);
+        return curve(
+                follower.pose(),
+                cp1,
+                cp2,
+                cp3,
+                new Pose(86, 116)
+        ).linear(follower.pose().heading(),Math.toRadians(90));
+    }
+    private Path specialTopRed(){
+        PoseFactory fact = new PoseFactory((Pose pose) -> pose, true).mirrorX(71);
+        Pose cp1 = fact.of(110, 10, 0);
+        Pose cp2 = fact.of(141, 82,0);
+        Pose cp3 =  fact.of(108,104, 0);
+        return curve(
+                follower.pose(),
+                cp1,
+                cp2,
+                cp3,
+                fact.of(86, 116, 0)
+        ).linear(follower.pose().heading(),Math.toRadians(90));
+    }
+
+    private Path specialBottomBlue(){
+        PoseFactory fact = new PoseFactory((Pose pose) -> pose, true).mirrorY(71);
+        Pose cp1 = fact.of(110, 10,0);
+        Pose cp2 = fact.of(141, 82,0);
+        Pose cp3 = fact.of(108,104,0);
+        return curve(
+                follower.pose(),
+                cp1,
+                cp2,
+                cp3,
+                fact.of(86, 116,0 )
+        ).linear(follower.pose().heading(),Math.toRadians(-90));
+    }
+    private Path specialBottomRed(){
+        PoseFactory fact = new PoseFactory((Pose pose) -> pose, true).mirrorY(71).mirrorX(71);
+        Pose cp1 = fact.of(110, 10, 0);
+        Pose cp2 = fact.of(141, 82,0);
+        Pose cp3 =  fact.of(108,104, 0);
+        return curve(
+                follower.pose(),
+                cp1,
+                cp2,
+                cp3,
+                fact.of(86, 116, 0)
+        ).linear(follower.pose().heading(),Math.toRadians(-90));
+    }
 //    private Path flowerShoot1() {
 //        return path(toFlower1(), toScore2());
 //    }
@@ -220,7 +284,7 @@ public class CommonPaths {
         return path(toGardenRed(), fromGardenRed());
     }
 
-    private final LinkedHashMap<BooleanSupplier, Command> witchWichGoalRed;
+    //private final LinkedHashMap<BooleanSupplier, Command> witchWichGoalRed;
 
     private Command followLazy(Supplier<Path> pathSupplier) {     // java.util.function.Supplier
         return Command.build()
@@ -254,21 +318,24 @@ public class CommonPaths {
     public Command commonPathsBlue_V2() {
 
         return sequential(
-                follow(follower, startToScoreBlue()),
+                followLazy(this::startToScoreBlue),
+                Commands.instant(() -> position = Pos.ShootingClose),
                 drainBalls,
-                follow(follower, gardenShootBlue()),
-                branch(witchWichGoalRed),
+                followLazy(this::gardenShootBlue),
+                Commands.instant(() -> position = Pos.FlowerFar),
+                shootOrRelocate(5),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                follow(follower, toFlower1Blue()),
+                followLazy(this::toFlower1Blue),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                follow(follower, toScore2Blue()),
-                branch(witchWichGoalRed),
+                followLazy(this::toScore2Blue),
+                Commands.instant(() -> position = Pos.ShootingClose),
+                shootOrRelocate(5),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                follow(follower, toFlower2Blue()),
+                followLazy(this::toFlower2Blue),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                follow(follower, toScore1Blue()),
+                followLazy(this::toScore1Blue),
                 //TODO: add automated pathing
-                follow(follower, parkBlue())
+                followLazy(this::parkBlue)
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
@@ -277,19 +344,19 @@ public class CommonPaths {
     public Command commonPathsRed() {
 
         return sequential(
-                follow(follower, startToScoreRed()),
+                followLazy(this::startToScoreRed),
                 drainBalls,
-                follow(follower, gardenShootRed()),
-                drainBalls,
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                follow(follower, toFlower1Red()),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                follow(follower, toScore2Red()),
+                followLazy(this::gardenShootRed),
                 drainBalls,
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                follow(follower, toFlower2Red()),
+                followLazy(this::toFlower1Red),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                follow(follower, toScore1Red()),
+                followLazy(this::toScore2Red),
+                drainBalls,
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::toFlower2Red),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::toScore1Red),
                 //TODO: add automated pathing
                 follow(follower, parkRed())
 
@@ -307,6 +374,31 @@ public class CommonPaths {
             }
         }
         return null;
+    }
+
+    private Command defer(Supplier<Command> supplier) {
+        final Command[] current = new Command[1];
+        return Command.build()
+                .setStart(() -> {
+                    current[0] = supplier.get();   // fresh instance every start
+                    current[0].start();
+                })
+                .setExecute(() -> {
+                    if (!current[0].done()) current[0].execute();
+                })
+                .setDone(() -> current[0] == null || current[0].done())
+                .setEnd(end -> {
+                    if (current[0] != null) current[0].end(end);
+                });
+    }
+    private Command shootOrRelocate(int attemptsLeft) {
+        if (attemptsLeft <= 0) return drainBalls;   // give up and shoot anyway
+
+        LinkedHashMap<BooleanSupplier, Command> options = new LinkedHashMap<>();
+        options.put(() -> squinting.seeID() >= 0, drainBalls);
+        options.put(() -> true,
+                sequential(goToNextGoal(), shootOrRelocate(attemptsLeft - 1)));
+        return branch(options);
     }
 
 

@@ -24,15 +24,18 @@ public class ShooterCamDistTest {
 
     public static double targetVel;
     public static double targetVel2;
-    private static int tag;
+    private static int tag = 0;
 
     static double[] stepSizes = {50.0, 10.0, 1.0, 0.5, 0.05, .005, .0005};
+    private static int[] targetTag = {31, 36, 39, 44,};
 
     static int stepIndex = 1;
+    static int tagStep = 0;
 
     private static int getTag() {
-        if (webcam.getLatestDetections() > -1) {
-            tag = webcam.getLatestDetections();
+        int seen = webcam.getLatestDetections();
+        if (seen > -1) {
+            tag = seen;
         }
         return tag;
     }
@@ -47,6 +50,10 @@ public class ShooterCamDistTest {
         Flywheel2 = master.getOpMode().hardwareMap.get(DcMotorEx.class, "flyMotor2");
         Flywheel1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         Flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        Flywheel1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(27, 0, 0, 13));
+        Flywheel1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        Flywheel2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(25, 0, 0, 12));
+        Flywheel2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
 
         master.getOpMode().telemetry.addLine("Init complete");
@@ -78,34 +85,48 @@ public class ShooterCamDistTest {
             if (master.getOpMode().gamepad1.dpadLeftWasPressed()) {
                 targetVel2 -= stepSizes[stepIndex];
             }
-            if (master.getOpMode().gamepad1.a) {
+            if (master.getOpMode().gamepad1.aWasPressed()) {
                 intake.setAllPower(.4);
-            } else if (master.getOpMode().gamepad1.b) {
-                intake.setAllPower(-.4);
             }
-            else {
+            if (master.getOpMode().gamepad1.xWasPressed()) {
                 intake.setAllPower(0);
             }
+
+            if (master.getOpMode().gamepad1.yWasPressed()) {
+                tagStep = (tagStep + 1) % targetTag.length;
+            }
+
+        int currentTag = getTag();
 
         // set velocity
         Flywheel1.setVelocity(targetVel);
         Flywheel2.setVelocity(targetVel2);
-        getTag();
+        intake.update();
+
 
         double currentVel = Flywheel2.getVelocity();
         double error = targetVel - currentVel;
 
-        master.getOpMode().telemetry.addData("April Tag", getTag());
-        master.getOpMode().telemetry.addData("Distance", webcam.getTagPose(getTag()));
+
+        Webcam.TagPose pose = webcam.getTagPose(targetTag[tagStep]);
+        master.getOpMode().telemetry.addData("April Tag", targetTag[tagStep]);
+        if (pose != null) {
+            master.getOpMode().telemetry.addData("Distance (in.)", "%.1f", pose.range);
+            master.getOpMode().telemetry.addData("Bearing (deg)", "%.1f", pose.bearing);
+        } else {
+            master.getOpMode().telemetry.addData("Distance (in.)", "tag not visible");
+        }
         master.getOpMode().telemetry.addData("Active:", webcam.isActive());
         master.getOpMode().telemetry.addData("Stream frames", webcam.getStreamFrameCount());
         master.getOpMode().telemetry.addData("Camera state", webcam.getCameraState());
+        master.getOpMode().telemetry.addData("Target tag (Y)", targetTag[tagStep]);
+        master.getOpMode().telemetry.addData("Raw tags", webcam.debugDetections());
         master.getOpMode().telemetry.addLine("-------------------");
         master.getOpMode().telemetry.addData("Target Velocity", targetVel);
         master.getOpMode().telemetry.addData("Current Velocity", currentVel);
         master.getOpMode().telemetry.addData("Error", "%.2f", error);
         master.getOpMode().telemetry.addData("-------------------", 0);
-        master.getOpMode().telemetry.addData("Step Size", "%.4f (B Button", stepSizes[stepIndex]);
+        master.getOpMode().telemetry.addData("Step Size", "%.4f (B Button)", stepSizes[stepIndex]);
         telemetryManager.update(master.getOpMode().telemetry);
     }
 

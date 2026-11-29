@@ -5,8 +5,11 @@ import android.util.Size;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 import org.firstinspires.ftc.vision.VisionPortal;
+import org.firstinspires.ftc.vision.apriltag.AprilTagLibrary;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 
@@ -26,28 +29,36 @@ public class Webcam {
 
 
     public final int cameraWidth = 640, cameraHeight = 480; // TODO: set proper aspect ratio and resolution if needed
-    private final StreamProcessor streamProcessor = new StreamProcessor();
+    private final StreamProcessor streamProcessor;
 
 
     public Webcam(Master master) {
+        final double TAG_SIZE_IN = 3.25;
 
+        AprilTagLibrary.Builder lib = new AprilTagLibrary.Builder();
+        for (int id = 30; id <= 45; id++) {
+            lib.addTag(id, "Tag " + id, TAG_SIZE_IN, DistanceUnit.INCH);
+        }
 
         aprilTagProcessor = new AprilTagProcessor.Builder()
+                .setTagLibrary(lib.build())
+                .setOutputUnits(DistanceUnit.INCH, AngleUnit.DEGREES)
                 .setDrawTagID(true)
                 .setDrawTagOutline(true)
                 .setDrawAxes(true)
                 .setDrawCubeProjection(true)
                 .build();
+        streamProcessor = new StreamProcessor(aprilTagProcessor);
 
         visionPortal = new VisionPortal.Builder()
                 .setCamera((CameraName)master.get("webcam1"))
-                .addProcessor(aprilTagProcessor)
+                .addProcessors(aprilTagProcessor, streamProcessor)
                 .setCameraResolution(new Size(cameraWidth, cameraHeight))
                 .setStreamFormat(VisionPortal.StreamFormat.YUY2)
                 .enableLiveView(true)
                 .setAutoStopLiveView(true)
                 .build();
-        PanelsCameraStream.INSTANCE.startStream(streamProcessor, null);
+        PanelsCameraStream.INSTANCE.startStream(streamProcessor, 30);
     }
 
     public List<AprilTagDetection> detectAprilTags() {
@@ -56,22 +67,26 @@ public class Webcam {
     }
 
     public int getLatestDetections() {
-        detectAprilTags();
-        if (aprilTagDetections != null) {
-            for(AprilTagDetection aprilTagDetection : aprilTagDetections) {
-                if (aprilTagDetection.metadata != null) {
-                    aprilTag = aprilTagDetection.id;
-                }
+        aprilTag = -1;
+        for (AprilTagDetection d : aprilTagProcessor.getDetections()) {
+            if (d.metadata != null) {
+                aprilTag = d.id;
             }
         }
-        else {
-            aprilTag = -1;
-        }
         return aprilTag;
+    }
+    public String debugDetections() {
+        List<AprilTagDetection> all = aprilTagProcessor.getDetections();
+        StringBuilder sb = new StringBuilder("count=" + all.size());
+        for (AprilTagDetection d : all) {
+            sb.append(" | id=").append(d.id).append(d.metadata == null ? " (no metadata)" : " ok");
+        }
+        return sb.toString();
     }
     private boolean primed;
 
     public void stopStream() {
+        android.util.Log.w("WebcamDebug", "stopStream called", new Throwable());
         primed = false;
         if (visionPortal != null) {
             visionPortal.stopStreaming();
