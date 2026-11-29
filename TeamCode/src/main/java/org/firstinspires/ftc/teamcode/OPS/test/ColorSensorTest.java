@@ -10,10 +10,11 @@ import org.firstinspires.ftc.teamcode.control.functionality.OpModeFunctions;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 @Configurable
-@TeleOp(name = "A Communist, a conservative, and a liberal")
+@TeleOp(name = "a communist, a conservative, and a liberal")
 public class ColorSensorTest extends OpMode {
     Master master;
     ColorSensors CSensors;
+    public static ColorSensors.RGB.SensorID ColorSensor= ColorSensors.RGB.SensorID.ONE;
 
     TelemetryManager telemetryManager;
     @Override
@@ -26,9 +27,10 @@ public class ColorSensorTest extends OpMode {
     @Override
     public void loop() {
         CSensors.update();
-        telemetryManager.addData("R Value: ", CSensors.getR(ColorSensors.RGB.SensorID.ONE));
-        telemetryManager.addData("G Value: ", CSensors.getG(ColorSensors.RGB.SensorID.ONE));
-        telemetryManager.addData("B Value: ", CSensors.getB(ColorSensors.RGB.SensorID.ONE));
+        telemetryManager.addData("R Value: ", CSensors.getR(ColorSensor));
+        telemetryManager.addData("G Value: ", CSensors.getG(ColorSensor));
+        telemetryManager.addData("B Value: ", CSensors.getB(ColorSensor));
+        telemetryManager.addData("hasBall", CSensors.hasBall(ColorSensor));
         telemetryManager.update(telemetry);
     }
 

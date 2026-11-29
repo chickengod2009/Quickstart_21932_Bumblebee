@@ -63,7 +63,7 @@ public class ColorSensors {
     public enum Color {
         RED(new RGB(255,0,0), 0),
         BLUE(new RGB(0,0,255), 1),
-        YELLOW(new RGB(220,190,40), 2),
+        YELLOW(new RGB(357,640,263), 2),
         NA(null, 3);
 
         final RGB rgb;
@@ -191,11 +191,27 @@ public class ColorSensors {
         return -1;
     }
 
+    //Has ball if r > 130
     public int hasBall(RGB.SensorID sensorID) {
 
-        Color[] sensors = {color1,color2,color3,color4,color5};
-        return (sensors[sensorID.arrayIndex] != Color.NA) ? 0 : 1;
+//        Color[] sensors = {color1,color2,color3,color4,color5};
+//        return (sensors[sensorID.arrayIndex] != Color.NA) ? 0 : 1;
+
+        switch (sensorID){
+            case ONE:
+                return (C1.Green > 1800) ? 0 : 1;
+            case TWO:
+                return (C2.Green > 1800) ? 0 : 1;
+            case THREE:
+                return (C3.Green > 850) ? 0 : 1;
+            case FOUR:
+                return (C4.Green > 400) ? 0 : 1;
+            case FIVE:
+                return (C5.Green > 300) ? 0 : 1;
+        }
+        return -1;
     }
+
     public boolean bladderFullOfPollen() {
         int sum=0;
 

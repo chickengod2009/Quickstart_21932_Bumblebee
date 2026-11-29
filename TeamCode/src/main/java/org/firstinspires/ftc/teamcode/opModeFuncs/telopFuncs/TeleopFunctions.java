@@ -168,7 +168,7 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addData("Gate Positions", shooter.getGate().getPosition());
     master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
     master.getOpMode().telemetry.addData("Top Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.ONE)));
-    //master.getOpMode().telemetry.addData("Middle Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.TWO)));
+    master.getOpMode().telemetry.addData("Middle Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.TWO)));
     master.getOpMode().telemetry.addData("Bottom Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.THREE)));
     master.getOpMode().telemetry.addData("Top Nectar Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FIVE)));
     master.getOpMode().telemetry.addData("Bottom Nectar/Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FOUR)));
