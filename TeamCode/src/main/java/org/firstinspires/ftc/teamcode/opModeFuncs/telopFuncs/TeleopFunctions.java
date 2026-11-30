@@ -89,13 +89,13 @@ public class TeleopFunctions {
         driveSpeed = 1;
 
 //      ------SHOOTING------
-        if (master.getOpMode().gamepad1.left_bumper) {
-          cam.resumeStream();
-          squinting.correctChuddedAim();
-        }
-        if (master.getOpMode().gamepad1.left_bumper) {
-          cam.stopStream();
-        }
+//        if (master.getOpMode().gamepad1.left_bumper) {
+//          cam.resumeStream();
+//          squinting.correctChuddedAim();
+//        }
+//        else if (master.getOpMode().gamepad1.left_bumper) {
+//          cam.stopStream();
+//        }
 
         if (master.getOpMode().gamepad1.right_bumper) {
           shooter.activate();
@@ -116,19 +116,19 @@ public class TeleopFunctions {
 
 
 //       ------INTAKE------
-        if (master.getOpMode().gamepad1.left_trigger >= .5) {
+        if (master.getOpMode().gamepad1.right_trigger >= .5) {
           intake.setAllPower(Intake.intakeSpeed);
         }
 
 
 //      ------EJECT------
-        if (master.getOpMode().gamepad2.a) {
+        if (master.getOpMode().gamepad1.a) {
           intake.setRollerPower(-.2);
         }
-        if (master.getOpMode().gamepad2.b) {
+        if (master.getOpMode().gamepad1.b) {
           intake.setIntakePower(-.2);
         }
-        if (master.getOpMode().gamepad2.y) {
+        if (master.getOpMode().gamepad1.y) {
           shooter.setOverloadNectar(-100.0);
           shooter.setOverloadPollen(-100.0);
         }
@@ -145,34 +145,37 @@ public class TeleopFunctions {
         driveSpeed = Intake.intakeSpeed;
         break;
     }
-//  ------UPDATE------
-    CSensors.update();
-    ramp.update();
+
     drive.update();
+//  ------UPDATE------
+    //CSensors.update();
+    ramp.update();
+
     intake.update();
     shooter.update();
     //follower.update();
 
 //  ------TELEMETRY------
-    master.getOpMode().telemetry.addData("STATE", state);
+
     master.getOpMode().telemetry.addLine("------SHOOTER------");
+    master.getOpMode().telemetry.addData("STATE", state);
     master.getOpMode().telemetry.addData("Pollen Vel", shooter.getMortar().getPollenTargetVelocity());
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
-    master.getOpMode().telemetry.addLine("------INTAKE------");
-    master.getOpMode().telemetry.addData("Intake Power", intake.getIntakePower());
-    master.getOpMode().telemetry.addData("Rollers Power", intake.getRollersPower());
-    master.getOpMode().telemetry.addLine("------FLOWER------");
+//    master.getOpMode().telemetry.addLine("------INTAKE------");
+//    master.getOpMode().telemetry.addData("Intake Power", intake.getIntakePower());
+//    master.getOpMode().telemetry.addData("Rollers Power", intake.getRollersPower());
+//    master.getOpMode().telemetry.addLine("------FLOWER------");
     master.getOpMode().telemetry.addData("Ramp Position", ramp.getRampPosition());
-    master.getOpMode().telemetry.addLine("------GATE------");
-    master.getOpMode().telemetry.addData("Gate Positions", shooter.getGate().getPosition());
-    master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
-    master.getOpMode().telemetry.addData("Top Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.ONE)));
-    master.getOpMode().telemetry.addData("Middle Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.TWO)));
-    master.getOpMode().telemetry.addData("Bottom Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.THREE)));
-    master.getOpMode().telemetry.addData("Top Nectar Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FIVE)));
-    master.getOpMode().telemetry.addData("Bottom Nectar/Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FOUR)));
-    master.getOpMode().telemetry.addLine("------POSE------");
-    master.getOpMode().telemetry.addData("Robot Pose", follower.pose());
+//    master.getOpMode().telemetry.addLine("------GATE------");
+//    master.getOpMode().telemetry.addData("Gate Positions", shooter.getGate().getPosition());
+////    master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
+//    master.getOpMode().telemetry.addData("Top Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.ONE)));
+//    master.getOpMode().telemetry.addData("Middle Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.TWO)));
+//    master.getOpMode().telemetry.addData("Bottom Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.THREE)));
+//    master.getOpMode().telemetry.addData("Top Nectar Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FIVE)));
+//    master.getOpMode().telemetry.addData("Bottom Nectar/Pollen Sensor", CSensors.hasBall((ColorSensors.RGB.SensorID.FOUR)));
+//    master.getOpMode().telemetry.addLine("------POSE------");
+//    master.getOpMode().telemetry.addData("Robot Pose", follower.pose());
 
     master.getOpMode().telemetry.update();
     telemetryManager.update(master.getOpMode().telemetry);

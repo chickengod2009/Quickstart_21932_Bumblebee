@@ -240,8 +240,28 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
     private void think() {
         //targ = master.getTarget().closestTarget(teamColor, master.getPose());
-        double dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
-
+        //double dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
+        //int[] idsRed = {}
+        //int[] idsBlue
+        //int[]ids = {0};
+        /*switch(Master.getTeam()){
+        *   case Blue:
+        *       ids = idsBlue;break;
+        *   case Red:
+        *   ids = idsRed;break;
+        *
+        * }
+        * double dist =0;
+        * for(int id : ids){
+        *
+        *   dist = squinty.rangeFrom(id);
+        *   if(dist > 0) break;
+        *
+        * }
+        * if(dist <=0) dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
+        * if(dist <= 0) dist = 60;
+        * */
+        double dist =0;
         velPollen = overloadPollen != null ? overloadPollen :  0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;   // not final formula
         velNectar = overloadNectar != null ? overloadNectar : 0.000730644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314 +200;
         lastRecalibratedPose = master.getPose();

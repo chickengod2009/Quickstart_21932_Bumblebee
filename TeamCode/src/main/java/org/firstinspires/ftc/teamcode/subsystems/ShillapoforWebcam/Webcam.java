@@ -125,6 +125,7 @@ public class Webcam {
         }
         return null;
     }
+
     public int getStreamFrameCount() { return streamProcessor.getFrameCount(); }
 
     public VisionPortal.CameraState getCameraState() {

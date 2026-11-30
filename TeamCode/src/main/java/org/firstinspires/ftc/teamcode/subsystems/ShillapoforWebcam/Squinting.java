@@ -92,6 +92,24 @@ public class Squinting {
     public int seeID(){
         return this.webcam.getLatestDetections();
     }
+    public int seeIDColor(){
+        int g = this.webcam.getLatestDetections();
+        switch (Master.getTeam()){
+            case RED:
+                if(g < 38 || g> 45) g=-1;
+                break;
+            case BLUE:
+                if(g < 30 || g>= 38) g=-1;
+                break;
+        }
+        return g;
+    }
+
+    public double rangeFrom(int tagID){
+        Webcam.TagPose tag = webcam.getTagPose(tagID);
+        if (tag == null) return -1;
+        return tag.range;
+    }
 
     public void correctChuddedAim() {
         webcam.resumeStream();

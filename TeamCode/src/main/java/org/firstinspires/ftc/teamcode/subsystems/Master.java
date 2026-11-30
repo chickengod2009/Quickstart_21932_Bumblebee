@@ -80,7 +80,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
 
   @Override
   public void update() {
-    currentPose= this.follower.pose();
+    //currentPose= this.follower.pose();
 
     
 
