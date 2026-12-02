@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class FlowerRamp {
     private Servo ramp;
     private double position;
-    public static double DOWN = 0.41, UP = 0;
+    public static double DOWN = 0.43, UP = 0;
 
 
     public FlowerRamp(Master master) {

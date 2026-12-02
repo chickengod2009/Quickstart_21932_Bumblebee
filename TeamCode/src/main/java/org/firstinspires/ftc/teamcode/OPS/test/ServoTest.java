@@ -8,10 +8,10 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Configurable
-@TeleOp(name = "Servo Test", group = "Tests")
+@TeleOp(name = "Servo Test", group = "Test")
 public class ServoTest extends LinearOpMode {
     public static double change = 0.01;
-    public static String servoName = "pollenGate";
+    public static String servoName = "ramp";
 
 
     @Override
@@ -51,8 +51,8 @@ public class ServoTest extends LinearOpMode {
             {
                 servo.setDirection(Servo.Direction.REVERSE);
             }
-            telemetry.addData("Pos", servo.getPosition());
-            telemetry.addData("Dir", servo.getDirection());
+            teelelelel.addData("Pos", servo.getPosition());
+            teelelelel.addData("Dir", servo.getDirection());
 
             teelelelel.update(telemetry);
 

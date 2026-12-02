@@ -4,11 +4,13 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.panels.Panels;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.control.field.DistFromGoal;
 import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Webcam;
@@ -20,6 +22,7 @@ public class ShooterCamDistTest {
 
     static Webcam webcam;
     static Intake intake;
+    //static DistFromGoal distFromGoal;
 
 
     public static double targetVel;
@@ -55,6 +58,7 @@ public class ShooterCamDistTest {
         Flywheel2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(25, 0, 0, 12));
         Flywheel2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
+        //distFromGoal = new DistFromGoal(master.getMaster());
 
         master.getOpMode().telemetry.addLine("Init complete");
         targetVel = 0;
@@ -62,6 +66,7 @@ public class ShooterCamDistTest {
     }
 
     public static void start (MasterTrait master) {
+        master.getFollower().setPose(new Pose(86.8, 132.4));
     }
 
     public static void loop(MasterTrait master) {
@@ -106,6 +111,7 @@ public class ShooterCamDistTest {
 
         double currentVel = Flywheel2.getVelocity();
         double error = targetVel - currentVel;
+        webcam.updateExposure();
 
 
         Webcam.TagPose pose = webcam.getTagPose(targetTag[tagStep]);
@@ -116,6 +122,7 @@ public class ShooterCamDistTest {
         } else {
             master.getOpMode().telemetry.addData("Distance (in.)", "tag not visible");
         }
+        //master.getOpMode().telemetry.addData("Odo Dist (in.)", DistFromGoal.distMath());
         master.getOpMode().telemetry.addData("Active:", webcam.isActive());
         master.getOpMode().telemetry.addData("Stream frames", webcam.getStreamFrameCount());
         master.getOpMode().telemetry.addData("Camera state", webcam.getCameraState());

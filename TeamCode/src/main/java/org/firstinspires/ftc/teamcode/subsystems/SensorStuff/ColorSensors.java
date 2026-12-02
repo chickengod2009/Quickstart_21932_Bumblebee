@@ -1,6 +1,14 @@
-package org.firstinspires.ftc.teamcode.subsystems;
+package org.firstinspires.ftc.teamcode.subsystems.SensorStuff;
+
+import static org.firstinspires.ftc.teamcode.subsystems.SensorStuff.Para_meters.S1_G;
+import static org.firstinspires.ftc.teamcode.subsystems.SensorStuff.Para_meters.S2_G;
+import static org.firstinspires.ftc.teamcode.subsystems.SensorStuff.Para_meters.S3_G;
+import static org.firstinspires.ftc.teamcode.subsystems.SensorStuff.Para_meters.S4_G;
+import static org.firstinspires.ftc.teamcode.subsystems.SensorStuff.Para_meters.S5_G;
 
 import com.qualcomm.robotcore.hardware.ColorSensor;
+
+import org.firstinspires.ftc.teamcode.subsystems.Master;
 
 public class ColorSensors {
 
@@ -89,9 +97,9 @@ public class ColorSensors {
 
     public int ct, noise;
     public ColorSensors(Master master) {
-        firstSensor = master.get("firstSensor");
-        secondSensor = master.get("secondSensor");
-        thirdSensor = master.get("thirdSensor");
+//        firstSensor = master.get("firstSensor");
+//        secondSensor = master.get("secondSensor");
+//        thirdSensor = master.get("thirdSensor");
         fourthSensor = master.get("fourthSensor");
         fifthSensor = master.get("fifthSensor");
 
@@ -100,17 +108,17 @@ public class ColorSensors {
     }
 
     public void update() {
-        C1 = new RGB( firstSensor.red(),
-                firstSensor.green(),
-                firstSensor.blue());
-
-        C2 = new RGB( secondSensor.red(),
-                secondSensor.green(),
-                secondSensor.blue());
-
-        C3 = new RGB( thirdSensor.red(),
-                thirdSensor.green(),
-                thirdSensor.blue());
+//        C1 = new RGB( firstSensor.red(),
+//                firstSensor.green(),
+//                firstSensor.blue());
+//
+//        C2 = new RGB( secondSensor.red(),
+//                secondSensor.green(),
+//                secondSensor.blue());
+//
+//        C3 = new RGB( thirdSensor.red(),
+//                thirdSensor.green(),
+//                thirdSensor.blue());
 
         C4 = new RGB( fourthSensor.red(),
                 fourthSensor.green(),
@@ -123,9 +131,9 @@ public class ColorSensors {
 
         //TODO: find parameters for colors
         //FIRST
-        color1 = C1.assignColor(noise);
-        color2 = C2.assignColor(noise);
-        color3 = C3.assignColor(noise);
+//        color1 = C1.assignColor(noise);
+//        color2 = C2.assignColor(noise);
+//        color3 = C3.assignColor(noise);
         color4 = C4.assignColor(noise);
         color5 = C5.assignColor(noise);
     }
@@ -199,35 +207,37 @@ public class ColorSensors {
 
         switch (sensorID){
             case ONE:
-                return (C1.Green > 1800) ? 0 : 1;
+                return (C1.Green > S1_G) ? 0 : 1;
             case TWO:
-                return (C2.Green > 1800) ? 0 : 1;
+                return (C2.Green > S2_G) ? 0 : 1;
             case THREE:
-                return (C3.Green > 850) ? 0 : 1;
+                return (C3.Green > S3_G) ? 0 : 1;
             case FOUR:
-                return (C4.Green > 400) ? 0 : 1;
+                return (C4.Green > S4_G) ? 0 : 1;
             case FIVE:
-                return (C5.Green > 300) ? 0 : 1;
+                return (C5.Green > S5_G) ? 0 : 1;
         }
         return -1;
     }
 
     public boolean bladderFullOfPollen() {
-        int sum=0;
-
-        for(int i = 0; i <3; ++i){
-            sum += this.hasBall(RGB.SensorID.sensorIndex(i));
-        }
-
-        return sum == 3;
+//        int sum=0;
+//
+//        for(int i = 0; i <3; ++i){
+//            sum += this.hasBall(RGB.SensorID.sensorIndex(i));
+//        }
+//
+//        return sum == 3;
+        return hasBall(RGB.SensorID.FOUR) > 0;
     }
     public boolean bladderFullOfNectar() {
-        int sum=0;
-
-        for(int i = 3; i <5; ++i){
-            sum += this.hasBall(RGB.SensorID.sensorIndex(i));
-        }
-
-        return sum == 2;
+//        int sum=0;
+//
+//        for(int i = 3; i <5; ++i){
+//            sum += this.hasBall(RGB.SensorID.sensorIndex(i));
+//        }
+//
+//        return sum == 2;
+        return hasBall(RGB.SensorID.FIVE) > 0;
     }
 }

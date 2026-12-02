@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems.LimelightLarp;
 
 import com.pedropathing.math.Vector2D;
 
-import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 import org.jetbrains.annotations.NotNull;
 

@@ -2,15 +2,12 @@ package org.firstinspires.ftc.teamcode.subsystems.LimelightLarp;
 
 import static com.pedropathing.api.Paths.line;
 
-import com.pedropathing.api.Paths;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.control.field.Field;
-import org.firstinspires.ftc.teamcode.control.field.PoseBody;
-import org.firstinspires.ftc.teamcode.control.field.PoseLine;
 import org.firstinspires.ftc.teamcode.control.field.PoseSegments;
-import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 
 import java.util.ArrayList;

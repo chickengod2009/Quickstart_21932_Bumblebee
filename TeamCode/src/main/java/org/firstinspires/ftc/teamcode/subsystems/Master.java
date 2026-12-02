@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.LimelightLarp.BallSniffer;
 import org.firstinspires.ftc.teamcode.subsystems.LimelightLarp.SauronHandler;
 import org.firstinspires.ftc.teamcode.subsystems.LimelightLarp.TowerOfSauron;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Squinting;
 import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Webcam;
 import org.jetbrains.annotations.NotNull;
@@ -163,7 +164,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
   }
 
   //So you only have to actually call all the get methods once
-  public enum TeamColor{RED(0), BLUE(1); final int index; TeamColor(int index){this.index = index;}}
+  public enum TeamColor{RED(0), BLUE(1); public final int index; TeamColor(int index){this.index = index;}}
   private static TeamColor color;
 
   public final OpMode opmode;
@@ -305,9 +306,9 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
     devices.put("gate",                op.hardwareMap.servo.get("pollenGate")); //port 5
     devices.put("gate2",               op.hardwareMap.servo.get("nectarGate"));//port 2
     devices.put("ramp",                op.hardwareMap.servo.get("ramp"));//port 0
-    devices.put("firstSensor",         op.hardwareMap.get(ColorSensor.class, "firstSensor"));//chub port 2
-    devices.put("secondSensor",        op.hardwareMap.get(ColorSensor.class, "secondSensor")); // chub port 3
-    devices.put("thirdSensor",         op.hardwareMap.get(ColorSensor.class, "thirdSensor")); // ehub port 0
+//    devices.put("firstSensor",         op.hardwareMap.get(ColorSensor.class, "firstSensor"));//chub port 2
+//    devices.put("secondSensor",        op.hardwareMap.get(ColorSensor.class, "secondSensor")); // chub port 3
+//    devices.put("thirdSensor",         op.hardwareMap.get(ColorSensor.class, "thirdSensor")); // ehub port 0
     devices.put("fourthSensor",        op.hardwareMap.get(ColorSensor.class, "fourthSensor")); // ehub port 1
     devices.put("fifthSensor",         op.hardwareMap.get(ColorSensor.class, "fifthSensor")); // ehub port 2
 

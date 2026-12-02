@@ -11,7 +11,7 @@ import com.pedropathing.math.Pose;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 
-import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;

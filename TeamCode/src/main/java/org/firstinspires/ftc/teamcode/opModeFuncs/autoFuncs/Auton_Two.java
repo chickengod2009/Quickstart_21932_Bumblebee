@@ -9,7 +9,7 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.control.AutonPackage;
 import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
-import org.firstinspires.ftc.teamcode.subsystems.ColorSensors;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -52,10 +52,11 @@ public class Auton_Two {
         follower.update();
         Scheduler.execute();
         // add your other methods needed in the loop here
+        master.getOpMode().telemetry.addData("busy?", follower.isBusy());
+        master.getOpMode().telemetry.addData("Shooting?", CP.shooting);
         master.getOpMode().telemetry.addData("X", follower.pose().x());
         master.getOpMode().telemetry.addData("Y", follower.pose().y());
         master.getOpMode().telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        master.getOpMode().telemetry.addData("Follower Mode", follower.mode());
         master.getOpMode().telemetry.update();
     }
 
