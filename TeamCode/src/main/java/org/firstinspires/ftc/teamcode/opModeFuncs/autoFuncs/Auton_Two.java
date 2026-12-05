@@ -52,7 +52,8 @@ public class Auton_Two {
         follower.update();
         Scheduler.execute();
         // add your other methods needed in the loop here
-        master.getOpMode().telemetry.addData("Path", follower.currentPath() == CP.startToScoreBlue());
+        master.getOpMode().telemetry.addData("Path", follower.currentPath() == CP.path1Blue());
+        master.getOpMode().telemetry.addData("Drivetrain Power by Wheel", follower.drivetrain.debug().toString());
         master.getOpMode().telemetry.addData("busy?", follower.isBusy());
         master.getOpMode().telemetry.addData("Shooting?", CP.shooting);
         master.getOpMode().telemetry.addData("X", follower.pose().x());

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs;
 
 import static com.pedropathing.api.Paths.*;
 
+import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -51,29 +52,110 @@ public class CommonPaths {
     Webcam cam;
     Timer flowerTimer, shootTimer, gateTimer;
     public boolean shooting;
-    private final PoseFactory poseFactoryBlue = PoseFactory.degrees();
+
     // Poses
     private final Pose startPose;
 
     //BLUE POSES
-    private final Pose bluePose = poseFactoryBlue.of(86.7,132.4,-90);
-    private final Pose scorePoseBlue1 = poseFactoryBlue.of(86.7, 116, -180);
-    private final Pose scorePoseBlue2 = poseFactoryBlue.of(95.5, 23, 0);
-    public  Pose parkPoseBlue = poseFactoryBlue.of(123, 46, -90);
-    private final Pose gardenPoseBlue = poseFactoryBlue.of(0, 12, 0);
-    private final Pose flowerPose1Blue = poseFactoryBlue.of(94.5, 13.5, -90);
-    private final Pose flowerPose2Blue = poseFactoryBlue.of(127.5, 94, 0);
+    private final PoseFactory poseFactoryBlue = PoseFactory.degrees();
+
+    private final Pose bluePose = poseFactoryBlue.of(86.8, 132.4, -90);
+    private final Pose path1Blue = poseFactoryBlue.of(87, 116, 180);
+    private final Pose point2Blue = poseFactoryBlue.of(132.9056, 133.5509, 1.0905);
+    private final Pose point2Control1Blue = poseFactoryBlue.of(104.1254, 133.0031, 0);
+    private final Pose point3Blue = poseFactoryBlue.of(85.6256, 22.9161, -179.8306);
+    private final Pose point3Control1Blue = poseFactoryBlue.of(114, 23, 0);
+    private final Pose point4Blue = poseFactoryBlue.of(94.4349, 13.5827, -90);
+    private final Pose point5Blue = poseFactoryBlue.of(86.3481, 22.4689, -47.6966);
+    private final Pose point6Blue = poseFactoryBlue.of(127.57, 93.8943, -0.9416);
+    private final Pose point6Control1Blue = poseFactoryBlue.of(119.1947, 31.9578, 0);
+    private final Pose point6Control2Blue = poseFactoryBlue.of(101.3551, 94.3251, 0);
+    private final Pose point7Blue = poseFactoryBlue.of(86.6907, 116.6223, -29.0731);
+    private final Pose point8Blue = poseFactoryBlue.of(132.1574, 46.3673, -90.5084);
+    private final Pose point8Control1Blue = poseFactoryBlue.of(132.7353, 111.49, 0);
+
+    public Path path1Blue() {
+        return Paths.line(bluePose, path1Blue).linear(bluePose, path1Blue);
+    }
+
+    public Path path2Blue() {
+        return Paths.curve(path1Blue, point2Control1Blue, point2Blue).tangent();
+    }
+
+    public Path path3Blue() {
+        return Paths.curve(point2Blue, point3Control1Blue, point3Blue).tangent();
+    }
+
+    public Path path4Blue() {
+        return Paths.line(point3Blue, point4Blue).constant(point4Blue);
+    }
+
+    public Path path5Blue() {
+        return Paths.line(point4Blue, point5Blue).reverseTangent();
+    }
+
+    public Path path6Blue() {
+        return Paths.curve(point5Blue, point6Control1Blue, point6Control2Blue, point6Blue).tangent();
+    }
+
+    public Path path7Blue() {
+        return Paths.line(point6Blue, point7Blue).reverseTangent();
+    }
+
+    public Path path8Blue() {
+        return Paths.curve(point7Blue, point8Control1Blue, point8Blue).tangent();
+    }
 
 
     //RED POSES
-    private final PoseFactory poseFactoryRed = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
-    private final Pose redPose = poseFactoryRed.of(86.7,132.4,-90); //TODO find pose
-    private final Pose scorePoseRed1 = poseFactoryRed.of(86.7, 116, 0);
-    private final Pose scorePoseRed2 = poseFactoryRed.of(95.5, 23, 180);
-    public  Pose parkPoseRed = poseFactoryRed.of(123, 46, -90);
-    private final Pose gardenPoseRed = poseFactoryRed.of(0, 12, 0);
-    private final Pose flowerPose1Red = poseFactoryRed.of(94.5, 13.5, -90);
-    private final Pose flowerPose2Red = poseFactoryRed.of(127.5, 94, 0);
+    private final PoseFactory poseFactoryRed = PoseFactory.degrees().mirrorX(70.75).mirrorX(70.75);
+
+    private final Pose redPose = poseFactoryRed.of(86.8, 132.4, -90);
+    private final Pose path1Red = poseFactoryRed.of(87, 116, 180);
+    private final Pose point2Red = poseFactoryRed.of(132.9056, 133.5509, 1.0905);
+    private final Pose point2Control1Red = poseFactoryRed.of(104.1254, 133.0031, 0);
+    private final Pose point3Red = poseFactoryRed.of(85.6256, 22.9161, -179.8306);
+    private final Pose point3Control1Red = poseFactoryRed.of(114, 23, 0);
+    private final Pose point4Red = poseFactoryRed.of(94.4349, 13.5827, -90);
+    private final Pose point5Red = poseFactoryRed.of(86.3481, 22.4689, -47.6966);
+    private final Pose point6Red = poseFactoryRed.of(127.57, 93.8943, -0.9416);
+    private final Pose point6Control1Red = poseFactoryRed.of(119.1947, 31.9578, 0);
+    private final Pose point6Control2Red = poseFactoryRed.of(101.3551, 94.3251, 0);
+    private final Pose point7Red = poseFactoryRed.of(86.6907, 116.6223, -29.0731);
+    private final Pose point8Red = poseFactoryRed.of(132.1574, 46.3673, -90.5084);
+    private final Pose point8Control1Red = poseFactoryRed.of(132.7353, 111.49, 0);
+
+    public Path path1Red() {
+        return Paths.line(redPose, path1Red).linear(redPose, path1Red);
+    }
+
+    public Path path2Red() {
+        return Paths.curve(path1Red, point2Control1Red, point2Red).tangent();
+    }
+
+    public Path path3Red() {
+        return Paths.curve(point2Red, point3Control1Red, point3Red).tangent();
+    }
+
+    public Path path4Red() {
+        return Paths.line(point3Red, point4Red).constant(point4Red);
+    }
+
+    public Path path5Red() {
+        return Paths.line(point4Red, point5Red).reverseTangent();
+    }
+
+    public Path path6Red() {
+        return Paths.curve(point5Red, point6Control1Red, point6Control2Red, point6Red).tangent();
+    }
+
+    public Path path7Red() {
+        return Paths.line(point6Red, point7Red).reverseTangent();
+    }
+
+    public Path path8Red() {
+        return Paths.curve(point7Red, point8Control1Red, point8Red).tangent();
+    }
 
     public Pos position = Pos.ShootingClose;
 
@@ -84,7 +166,7 @@ public class CommonPaths {
         switch (teamColor) {
             case BLUE: startPose = bluePose; break;
             case RED: startPose = redPose; break;
-            default: startPose = scorePoseBlue1;
+            default: startPose = path1Blue;
         }
         follower = master.getFollower();
 
@@ -172,33 +254,6 @@ public class CommonPaths {
 //                ramp.setRampPosition(FlowerRamp.UP);
 //            });
 
-    public Path startToScoreBlue() {
-        return line(startPose, scorePoseBlue1).linear(startPose, scorePoseBlue1);
-    }
-    private Path parkBlue(){
-        return curve(scorePoseBlue1, new Pose(133, 111.5), parkPoseBlue).tangent();
-    }
-    private Path toGardenBlue() {
-        return curve(scorePoseBlue1, new Pose(104, 133), gardenPoseBlue).tangent();
-    }
-    private Path toFlower1Blue() {
-        return line(scorePoseBlue2, flowerPose1Blue).constant(Math.toRadians(-90));
-    }
-    private Path toFlower2Blue() {
-        return curve(scorePoseBlue2, new Pose(119, 32), new Pose(101, 94), flowerPose2Blue);
-    }
-    private Path toScore1Blue() {
-        return line(flowerPose2Blue, scorePoseBlue1).tangent();
-    }
-    private Path toScore2Blue() {
-        return line(flowerPose1Blue, scorePoseBlue2).tangent();
-    }
-    private Path fromGardenBlue() {
-        return curve(gardenPoseBlue, new Pose(114, 23), scorePoseBlue2).tangent();
-    }
-    private Path gardenShootBlue() {
-        return path(toGardenBlue(), fromGardenBlue());
-    }
 
     private Path specialTopBlue(){
         Pose cp1 = new Pose(110, 10);
@@ -260,33 +315,7 @@ public class CommonPaths {
 //
 //    }
 
-    private Path startToScoreRed() {
-        return line(startPose, scorePoseRed1).linear(startPose, scorePoseRed1);
-    }
-    private Path parkRed(){
-        return curve(follower.pose(), poseFactoryRed.of(133, 111.5,0), parkPoseRed).tangent();
-    }
-    private Path toGardenRed() {
-        return curve(follower.pose(), poseFactoryRed.of(104, 133,0), gardenPoseRed).tangent();
-    }
-    private Path toFlower1Red() {
-        return line(follower.pose(), flowerPose1Red).constant(Math.toRadians(-90));
-    }
-    private Path toFlower2Red() {
-        return curve(follower.pose(), poseFactoryRed.of(119, 32,0), poseFactoryRed.of(101, 94,0), flowerPose2Red);
-    }
-    private Path toScore1Red() {
-        return line(follower.pose(), scorePoseRed1).tangent();
-    }
-    private Path toScore2Red() {
-        return line(follower.pose(), scorePoseRed2).tangent();
-    }
-    private Path fromGardenRed() {
-        return curve(gardenPoseRed, poseFactoryRed.of(114, 23,0), scorePoseRed2).tangent();
-    }
-    private Path gardenShootRed() {
-        return path(toGardenRed(), fromGardenRed());
-    }
+
 
     //private final LinkedHashMap<BooleanSupplier, Command> witchWichGoalRed;
 
@@ -300,21 +329,22 @@ public class CommonPaths {
     public Command commonPathsBlue() {
 
         return sequential(
-                follow(follower, startToScoreBlue()),
+                follow(follower, path1Blue()),
                 drainBalls,
-                followLazy(this::gardenShootBlue),
-                drainBalls,
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower1Blue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore2Blue),
+                followLazy(this::path2Blue),
+                followLazy(this::path3Blue),
                 drainBalls,
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower2Blue),
+                followLazy(this::path4Blue),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore1Blue),
+                followLazy(this::path5Blue),
+                drainBalls,
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::path6Blue),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::path7Blue),
                 //TODO: add automated pathing
-                follow(follower, parkBlue())
+                follow(follower, path8Blue())
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
@@ -322,40 +352,25 @@ public class CommonPaths {
     public Command commonPathsBlue_V2() {
 
         return sequential(
-//                followLazy(this::startToScoreBlue),
-//                Commands.instant(() -> position = Pos.ShootingClose),
-//                drainBalls,
-//                followLazy(this::gardenShootBlue),
-//                Commands.instant(() -> position = Pos.FlowerFar),
-//                shootOrRelocate(5),
-//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-//                followLazy(this::toFlower1Blue),
-//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-//                followLazy(this::toScore2Blue),
-//                Commands.instant(() -> position = Pos.ShootingClose),
-//                shootOrRelocate(5),
-//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-//                followLazy(this::toFlower2Blue),
-//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-//                followLazy(this::toScore1Blue),
-//                //TODO: add automated pathing
-//                followLazy(this::parkBlue)
-
-                follow(follower, startToScoreBlue()),
+                followLazy(this::path1Blue),
+                Commands.instant(() -> position = Pos.ShootingClose),
                 drainBalls,
-                follow(follower, gardenShootBlue()),
-                drainBalls,
+                followLazy(this::path2Blue),
+                followLazy(this::path3Blue),
+                Commands.instant(() -> position = Pos.FlowerFar),
+                shootOrRelocate(5),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                follow(follower, toFlower1Blue()),
-                Commands.waitMs(3000),
-                follow(follower, toScore2Blue()),
-                drainBalls,
-                follow(follower, toFlower2Blue()),
-                follow(follower, toScore1Blue()),
-                drainBalls,
+                followLazy(this::path4Blue),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::path5Blue),
+                Commands.instant(() -> position = Pos.ShootingClose),
+                shootOrRelocate(5),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::path6Blue),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::path7Blue),
                 //TODO: add automated pathing
-                follow(follower, parkBlue())
+                followLazy(this::path8Blue)
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
 
@@ -363,35 +378,35 @@ public class CommonPaths {
     public Command commonPathsRed() {
 
         return sequential(
-                followLazy(this::startToScoreRed),
+                followLazy(this::path1Red),
                 drainBalls,
-                followLazy(this::gardenShootRed),
-                drainBalls,
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower1Red),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore2Red),
+                followLazy(this::path2Red),
+                followLazy(this::path3Red),
                 drainBalls,
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower2Red),
+                followLazy(this::path4Red),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore1Red),
+                followLazy(this::path5Red),
+                drainBalls,
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::path6Red),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::path7Red),
                 //TODO: add automated pathing
-                follow(follower, parkRed())
+                follow(follower, path8Red())
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
     public Command pathTest() {
 
         return sequential(
-                follow(follower, startToScoreBlue())
-//                follow(follower, toGardenBlue()),
-//                follow(follower, fromGardenBlue()),
-//                follow(follower, toFlower1Blue()),
-//                follow(follower, toScore2Blue()),
-//                follow(follower, toFlower2Blue()),
-//                follow(follower, toScore1Blue()),
-//                //TODO: add automated pathing
-//                follow(follower, parkBlue())
+                follow(follower, path1Blue())
+//                follow(follower, path2Blue()),
+//                follow(follower, path3Blue()),
+//                follow(follower, path4Blue()),
+//                follow(follower, path5Blue()),
+//                follow(follower, path6Blue()),
+//                follow(follower, path7Blue()),
+//                follow(follower, path8Blue())
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
