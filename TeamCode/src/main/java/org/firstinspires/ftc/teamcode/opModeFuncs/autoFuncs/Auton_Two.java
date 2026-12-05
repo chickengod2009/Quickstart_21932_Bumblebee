@@ -34,11 +34,12 @@ public class Auton_Two {
         CSensors = master.getColorSensors();
         intake = master.getIntake();
         shooter = new Shooter(master.getMaster());
+        Scheduler.reset();
         follower.update();
     }
 
     public static void start(MasterTrait master) {
-        schedule(CP.commonPathsBlue_V2());
+        schedule(CP.pathTest());
     }
 
     public static void loop(MasterTrait master) {
@@ -51,6 +52,7 @@ public class Auton_Two {
         follower.update();
         Scheduler.execute();
         // add your other methods needed in the loop here
+        master.getOpMode().telemetry.addData("Path", follower.currentPath() == CP.startToScoreBlue());
         master.getOpMode().telemetry.addData("busy?", follower.isBusy());
         master.getOpMode().telemetry.addData("Shooting?", CP.shooting);
         master.getOpMode().telemetry.addData("X", follower.pose().x());

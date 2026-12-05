@@ -57,8 +57,8 @@ public class CommonPaths {
 
     //BLUE POSES
     private final Pose bluePose = poseFactoryBlue.of(86.7,132.4,-90);
-    private final Pose scorePoseBlue1 = poseFactoryBlue.of(86.7, 116, 0);
-    private final Pose scorePoseBlue2 = poseFactoryBlue.of(95.5, 23, 180);
+    private final Pose scorePoseBlue1 = poseFactoryBlue.of(86.7, 116, -180);
+    private final Pose scorePoseBlue2 = poseFactoryBlue.of(95.5, 23, 0);
     public  Pose parkPoseBlue = poseFactoryBlue.of(123, 46, -90);
     private final Pose gardenPoseBlue = poseFactoryBlue.of(0, 12, 0);
     private final Pose flowerPose1Blue = poseFactoryBlue.of(94.5, 13.5, -90);
@@ -147,11 +147,13 @@ public class CommonPaths {
 
     Command drainBalls = Command.build()
             .setStart(() -> {
+                shooting = true;
                 cam.resumeStream();
                 shootTimer.reset();
+                shooter.activate();
             })
             .setExecute(() -> {
-                shooter.activate();
+
             })
             .setDone(() -> shootTimer.seconds() > 5)
             .setEnd(endCondition -> {
@@ -170,7 +172,7 @@ public class CommonPaths {
 //                ramp.setRampPosition(FlowerRamp.UP);
 //            });
 
-    private Path startToScoreBlue() {
+    public Path startToScoreBlue() {
         return line(startPose, scorePoseBlue1).linear(startPose, scorePoseBlue1);
     }
     private Path parkBlue(){
@@ -361,32 +363,35 @@ public class CommonPaths {
     public Command commonPathsRed() {
 
         return sequential(
-                follow(follower, startToScoreBlue()),
-                follow(follower, gardenShootBlue()),
-                follow(follower, toFlower1Blue()),
-                follow(follower, toScore2Blue()),
-                follow(follower, toFlower2Blue()),
-                follow(follower, toScore1Blue()),
+                followLazy(this::startToScoreRed),
+                drainBalls,
+                followLazy(this::gardenShootRed),
+                drainBalls,
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::toFlower1Red),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::toScore2Red),
+                drainBalls,
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+                followLazy(this::toFlower2Red),
+                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+                followLazy(this::toScore1Red),
                 //TODO: add automated pathing
-                follow(follower, parkBlue())
+                follow(follower, parkRed())
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
     public Command pathTest() {
 
         return sequential(
-                follow(follower, startToScoreBlue()),
-                followLazy(this::gardenShootBlue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower1Blue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore2Blue),
-                drainBalls,
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::toFlower2Blue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::toScore1Blue),
-                //TODO: add automated pathing
-                follow(follower, parkBlue())
+                follow(follower, startToScoreBlue())
+//                follow(follower, toGardenBlue()),
+//                follow(follower, fromGardenBlue()),
+//                follow(follower, toFlower1Blue()),
+//                follow(follower, toScore2Blue()),
+//                follow(follower, toFlower2Blue()),
+//                follow(follower, toScore1Blue()),
+//                //TODO: add automated pathing
+//                follow(follower, parkBlue())
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
