@@ -68,6 +68,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
     double velPollen =0;
     double velNectar =0;
+    int targetID;
 
     Master.TeamColor teamColor;
 
@@ -224,7 +225,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
                 break;
         }
 
-        if(master.opmode.gamepad1.left_trigger>=.3 && this.squinty.isActive()) this.squinty.correctChuddedAim();
+        if(master.opmode.gamepad1.left_trigger>=.3 && this.squinty.isActive()); //correctChuddedAim() was removed from this line
         mortar.setPollenVel(velPollen);
         mortar.setNectarVel(velNectar);
         this.gates.update();
@@ -239,34 +240,37 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
 
     private void think() {
-        //targ = master.getTarget().closestTarget(teamColor, master.getPose());
-        //double dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
-        //int[] idsRed = {}
-        //int[] idsBlue
-        //int[]ids = {0};
-        /*switch(Master.getTeam()){
-        *   case Blue:
-        *       ids = idsBlue;break;
-        *   case Red:
-        *   ids = idsRed;break;
-        *
-        * }
-        * double dist =0;
-        * for(int id : ids){
-        *
-        *   dist = squinty.rangeFrom(id);
-        *   if(dist > 0) break;
-        *
-        * }
-        * if(dist <=0) dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
-        * if(dist <= 0) dist = 60;
-        * */
+//        targ = master.getTarget().closestTarget(teamColor, master.getPose());
+//        double dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
+//        int[] idsRed = {};
+//        int[] idsBlue = {};
+//        int[]ids = {0};
+//        switch(Master.getTeam()){
+//           case Blue:
+//               ids = idsBlue;break;
+//           case Red:
+//           ids = idsRed;break;
+//
+//         }
+//         double dist =0;
+//         for(int id : ids){
+//
+//           dist = squinty.rangeFrom(id);
+//           if(dist > 0) break;
+//
+//         }
+//         if(dist <=0) dist = master.getPose().distance(master.getTarget().closestTargetPose(master.getPose()));
+//         if(dist <= 0) dist = 60;
 
-        double dist =0;
+        targetID = squinty.targeting();
+
+
+        double dist = squinty.rangeFrom(targetID);
         double physicsFormula = -2130.02306*Math.pow(.961807, (1.0057*dist))+2130.90335;
         double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
-        velPollen = overloadPollen != null ? overloadPollen : physicsFormula;   // not final formula
-        velNectar = overloadNectar != null ? overloadNectar : physicsFormula +200;
+
+        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - 100;   // not final formula
+        velNectar = overloadNectar != null ? overloadNectar : physicsFormula + 100;
         lastRecalibratedPose = master.getPose();
     }
 

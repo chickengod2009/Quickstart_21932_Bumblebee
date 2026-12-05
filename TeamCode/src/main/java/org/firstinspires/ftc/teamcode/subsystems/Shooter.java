@@ -105,16 +105,16 @@ public class Shooter {
                 this.flyMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 this.flyMotor.setPower(0);
                 this.flyMotor2.setPower(0);
-                if(Math.abs(flyMotor.getVelocity()) <= Math.abs(vel/3) || Math.abs(flyMotor2.getVelocity()) <= Math.abs(vel2/3  )){
+                if(Math.abs(flyMotor.getVelocity()) <= Math.abs(vel/2) || Math.abs(flyMotor2.getVelocity()) <= Math.abs(vel2/2  )){
                     mode = Mode.coast;
                 }
                break;
             case coast:
                 this.flyMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 this.flyMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-                flyMotor.setVelocity(vel/3);
-                flyMotor2.setVelocity(vel2/3);
-                if(Math.abs(flyMotor.getVelocity()) >= Math.abs(vel/3) && Math.abs(flyMotor2.getVelocity()) >= Math.abs(vel2/3)){
+                flyMotor.setVelocity(vel/2);
+                flyMotor2.setVelocity(vel2/2);
+                if(Math.abs(flyMotor.getVelocity()) >= Math.abs(vel/2) && Math.abs(flyMotor2.getVelocity()) >= Math.abs(vel2/2)){
                     mode = Mode.relaxed;
 
                 }

@@ -34,11 +34,10 @@ public class Auton_Two {
         CSensors = master.getColorSensors();
         intake = master.getIntake();
         shooter = new Shooter(master.getMaster());
+        follower.update();
     }
 
     public static void start(MasterTrait master) {
-        shooter.setPollenVel(2350);
-        shooter.setNectarVel(2500);
         schedule(CP.commonPathsBlue_V2());
     }
 

@@ -66,26 +66,39 @@ public class Squinting {
         //TODO: larp some speed formula to adjust based off of range (dist)
     }
 
-    public void targeting() {
+    public int targeting() {
         switch (Master.getTeam()) {
             case BLUE:
-                if (webcam.getTagPose(42) != null && webcam.getTagPose(41) != null && webcam.getTagPose(45) != null && webcam.getTagPose(38) != null && (webcam.getTagPose(42).range < webcam.getTagPose(41).range || webcam.getTagPose(45).range < webcam.getTagPose(38).range)) {
+                if (webcam.getTagPose(44) != null) {
                     tagID = 44;
                 }
-                else {
+                else if (webcam.getTagPose(43) != null) {
+                    tagID = 43;
+                }
+                if (webcam.getTagPose(40) != null) {
+                    tagID = 40;
+                }
+                else if (webcam.getTagPose(39) != null) {
                     tagID = 39;
                 }
             break;
 
             case RED:
-                if (webcam.getTagPose(38) != null && webcam.getTagPose(33) != null && webcam.getTagPose(34) != null && webcam.getTagPose(30) != null && webcam.getTagPose(37) != null &&( webcam.getTagPose(33).range < webcam.getTagPose(34).range || webcam.getTagPose(30).range < webcam.getTagPose(37).range)) {
+                if (webcam.getTagPose(31) != null) {
                     tagID = 31;
                 }
-                else {
+                else if (webcam.getTagPose(32) != null) {
+                    tagID = 32;
+                }
+                if (webcam.getTagPose(35) != null) {
+                    tagID = 35;
+                }
+                else if (webcam.getTagPose(36) != null) {
                     tagID = 36;
                 }
             break;
         }
+        return tagID;
     }
 
 

@@ -70,8 +70,8 @@ public class TeleopFunctions {
 
   public static void update(MasterTrait master) {
     intake.setAllPower(0);
-    shooter.setOverloadPollen(pollenvectoconf.pollen);
-    shooter.setOverloadNectar(pollenvectoconf.nectar);
+//    shooter.setOverloadPollen(pollenvectoconf.pollen);
+//    shooter.setOverloadNectar(pollenvectoconf.nectar);
     drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
     drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
@@ -86,6 +86,7 @@ public class TeleopFunctions {
         driveSpeed = 1;
 
 //      ------SHOOTING------
+
 //        if (master.getOpMode().gamepad1.left_bumper) {
 //          cam.resumeStream();
 //          squinting.correctChuddedAim();
@@ -159,6 +160,8 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addLine("------SHOOTER------");
     master.getOpMode().telemetry.addData("Pollen Vel", shooter.getMortar().getPollenTargetVelocity());
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
+    master.getOpMode().telemetry.addLine("------WEBCAM------");
+    master.getOpMode().telemetry.addData("TagID", squinting.targeting());
     master.getOpMode().telemetry.addLine("------INTAKE------");
     master.getOpMode().telemetry.addData("Intake Power", intake.getIntakePower());
     master.getOpMode().telemetry.addData("Rollers Power", intake.getRollersPower());
@@ -169,8 +172,7 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
     master.getOpMode().telemetry.addData("Pollen", CSensors.bladderFullOfPollen());
     master.getOpMode().telemetry.addData("Nectar", CSensors.bladderFullOfNectar());
-    master.getOpMode().telemetry.addLine("------POSE------");
-//    master.getOpMode().telemetry.addData("Robot Pose", follower.pose());
+
 
     master.getOpMode().telemetry.update();
     telemetryManager.update(master.getOpMode().telemetry);

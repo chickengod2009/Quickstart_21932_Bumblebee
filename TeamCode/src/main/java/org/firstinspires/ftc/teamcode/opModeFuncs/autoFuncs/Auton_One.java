@@ -36,6 +36,7 @@ public class Auton_One {
         CSensors = master.getColorSensors();
         intake = master.getIntake();
         shooter = new Shooter(master.getMaster());
+        follower.update();
     }
 
     public static void start(MasterTrait master) {

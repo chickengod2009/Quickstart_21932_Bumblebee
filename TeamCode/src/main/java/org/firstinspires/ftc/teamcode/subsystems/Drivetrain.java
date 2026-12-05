@@ -130,7 +130,7 @@ public class Drivetrain implements UtilityObject, DefaultUpdate {
         return rx;
     }
 
-    private static double deadband(double v) {
+    private static double deadzone(double v) {
         return Math.abs(v) < DEADBAND ? 0 : v;
     }
 
