@@ -63,17 +63,18 @@ public class CommonPaths {
     private final Pose path1Blue = poseFactoryBlue.of(87, 116, 180);
     private final Pose point2Blue = poseFactoryBlue.of(132.9056, 133.5509, 1.0905);
     private final Pose point2Control1Blue = poseFactoryBlue.of(104.1254, 133.0031, 0);
-    private final Pose point3Blue = poseFactoryBlue.of(85.6256, 22.9161, -179.8306);
+    private final Pose point3Blue = poseFactoryBlue.of(85.6256, 22.9161, 0.1694);
     private final Pose point3Control1Blue = poseFactoryBlue.of(114, 23, 0);
     private final Pose point4Blue = poseFactoryBlue.of(94.4349, 13.5827, -90);
-    private final Pose point5Blue = poseFactoryBlue.of(86.3481, 22.4689, -47.6966);
+    private final Pose point5StartBlue = poseFactoryBlue.of(94.4349, 13.5827, -90);
+    private final Pose point5Blue = poseFactoryBlue.of(86.3481, 22.4689, 0);
     private final Pose point6Blue = poseFactoryBlue.of(127.57, 93.8943, -0.9416);
     private final Pose point6Control1Blue = poseFactoryBlue.of(119.1947, 31.9578, 0);
     private final Pose point6Control2Blue = poseFactoryBlue.of(101.3551, 94.3251, 0);
-    private final Pose point7Blue = poseFactoryBlue.of(86.6907, 116.6223, -29.0731);
-    private final Pose point8Blue = poseFactoryBlue.of(133.53, 53.86, -90.5084);
-    private final Pose point8Control1Blue = poseFactoryBlue.of(132.7353, 111.49, 0);
-
+    private final Pose point7StartBlue = poseFactoryBlue.of(127.57, 93.8943, 0);
+    private final Pose point7Blue = poseFactoryBlue.of(86.6907, 116.6223, 180);
+    private final Pose point8Blue = poseFactoryBlue.of(132.0325, 47.6168, -90.188);
+    private final Pose point8Control1Blue = poseFactoryBlue.of(132.2355, 109.4909, 0);
     public Path path1Blue() {
         return Paths.line(bluePose, path1Blue).linear(bluePose, path1Blue);
     }
@@ -83,7 +84,7 @@ public class CommonPaths {
     }
 
     public Path path3Blue() {
-        return Paths.curve(point2Blue, point3Control1Blue, point3Blue).tangent();
+        return Paths.curve(point2Blue, point3Control1Blue, point3Blue).reverseTangent();
     }
 
     public Path path4Blue() {
@@ -91,7 +92,7 @@ public class CommonPaths {
     }
 
     public Path path5Blue() {
-        return Paths.line(point4Blue, point5Blue).reverseTangent();
+        return Paths.line(point5StartBlue, point5Blue).linear(point5StartBlue, point5Blue);
     }
 
     public Path path6Blue() {
@@ -99,7 +100,7 @@ public class CommonPaths {
     }
 
     public Path path7Blue() {
-        return Paths.line(point6Blue, point7Blue).reverseTangent();
+        return Paths.line(point7StartBlue, point7Blue).linear(point7StartBlue, point7Blue);
     }
 
     public Path path8Blue() {
