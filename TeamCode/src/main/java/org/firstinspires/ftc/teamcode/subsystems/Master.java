@@ -307,7 +307,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
     devices.put("gate2",               op.hardwareMap.servo.get("nectarGate"));//port 2
     devices.put("ramp",                op.hardwareMap.servo.get("ramp"));//port 0
 //    devices.put("firstSensor",         op.hardwareMap.get(ColorSensor.class, "firstSensor"));//chub port 2
-//    devices.put("secondSensor",        op.hardwareMap.get(ColorSensor.class, "secondSensor")); // chub port 3
+//    devices.put("secondSensor",         op.hardwareMap.get(ColorSensor.class, "secondSensor")); // chub port 3
 //    devices.put("thirdSensor",         op.hardwareMap.get(ColorSensor.class, "thirdSensor")); // ehub port 0
     devices.put("fourthSensor",        op.hardwareMap.get(ColorSensor.class, "fourthSensor")); // ehub port 1
     devices.put("fifthSensor",         op.hardwareMap.get(ColorSensor.class, "fifthSensor")); // ehub port 2

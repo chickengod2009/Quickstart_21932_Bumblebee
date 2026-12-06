@@ -58,8 +58,8 @@ public class TeleopFunctions {
 
 
   public static void start(MasterTrait master) {
-    shooter.setOverloadPollen(1850.0);
-    shooter.setOverloadNectar(2000.0);
+    shooter.setOverloadPollen(null);
+    shooter.setOverloadNectar(null);
     master.getOpMode().telemetry.addLine(shooter.log());
     shooter.forceThink();
 
@@ -70,8 +70,8 @@ public class TeleopFunctions {
 
   public static void update(MasterTrait master) {
     intake.setAllPower(0);
-    shooter.setOverloadPollen(pollenvectoconf.pollen);
-    shooter.setOverloadNectar(pollenvectoconf.nectar);
+//    shooter.setOverloadPollen(pollenvectoconf.pollen);
+//    shooter.setOverloadNectar(pollenvectoconf.nectar);
     drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
     drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
@@ -160,7 +160,7 @@ public class TeleopFunctions {
 
     intake.update();
     shooter.update();
-    //follower.update();
+    follower.update();
 
 //  ------TELEMETRY------
 
@@ -171,16 +171,22 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
     master.getOpMode().telemetry.addLine("------WEBCAM------");
     master.getOpMode().telemetry.addData("TagID", squinting.targeting());
-    master.getOpMode().telemetry.addLine("------INTAKE------");
-    master.getOpMode().telemetry.addData("Intake Power", intake.getIntakePower());
-    master.getOpMode().telemetry.addData("Rollers Power", intake.getRollersPower());
-    master.getOpMode().telemetry.addLine("------FLOWER------");
-    master.getOpMode().telemetry.addData("Ramp Position", ramp.getRampPosition());
-    master.getOpMode().telemetry.addLine("------GATE------");
-    master.getOpMode().telemetry.addData("Gate Positions", shooter.getGate().getPosition());
-    master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
-    master.getOpMode().telemetry.addData("Pollen", CSensors.bladderFullOfPollen());
-    master.getOpMode().telemetry.addData("Nectar", CSensors.bladderFullOfNectar());
+    master.getOpMode().telemetry.addData("POS", follower.pose());
+    master.getOpMode().telemetry.addData("ID", squinting.targeting());
+    master.getOpMode().telemetry.addData("Targ", master.getMaster().getTarget());
+    master.getOpMode().telemetry.addData("DIST CAM", squinting.rangeFrom(squinting.targeting()));
+    master.getOpMode().telemetry.addData("PINPOINT DIST", master.getMaster().getTarget().closestTargetPose(master.getMaster().getPose()));
+
+//    master.getOpMode().telemetry.addLine("------INTAKE------");
+//    master.getOpMode().telemetry.addData("Intake Power", intake.getIntakePower());
+//    master.getOpMode().telemetry.addData("Rollers Power", intake.getRollersPower());
+//    master.getOpMode().telemetry.addLine("------FLOWER------");
+//    master.getOpMode().telemetry.addData("Ramp Position", ramp.getRampPosition());
+//    master.getOpMode().telemetry.addLine("------GATE------");
+//    master.getOpMode().telemetry.addData("Gate Positions", shooter.getGate().getPosition());
+//    master.getOpMode().telemetry.addLine("------COLOR SENSORS------");
+//    master.getOpMode().telemetry.addData("Pollen", CSensors.bladderFullOfPollen());
+//    master.getOpMode().telemetry.addData("Nectar", CSensors.bladderFullOfNectar());
 
 
     master.getOpMode().telemetry.update();

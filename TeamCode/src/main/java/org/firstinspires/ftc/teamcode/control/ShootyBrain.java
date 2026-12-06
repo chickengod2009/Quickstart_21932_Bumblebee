@@ -266,10 +266,17 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
 
         double dist = squinty.rangeFrom(targetID);
-        double physicsFormula = -2130.02306*Math.pow(.961807, (1.0057*dist))+2130.90335;
-        double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
+        if(dist <= 0){
+            Pose t = master.getTarget().closestTargetPose(master.getPose());
+            dist = master.getPose().distance(t);
+            if(dist <= 0 || dist >= 70){
+                dist = 58.0;
+            }
+        }
+        double physicsFormula = 247.58152*Math.pow(dist, 0.5);
+        //double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
 
-        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - 100;   // not final formula
+        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - 200;   // not final formula
         velNectar = overloadNectar != null ? overloadNectar : physicsFormula + 100;
         lastRecalibratedPose = master.getPose();
     }
