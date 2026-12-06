@@ -266,11 +266,13 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
 
         double dist = squinty.rangeFrom(targetID);
+        master.getOpMode().telemetry.addData("webcam dist", dist);
         if(dist <= 0){
             Pose t = master.getTarget().closestTargetPose(master.getPose());
             dist = master.getPose().distance(t);
+            master.getOpMode().telemetry.addData("pinpoint dist", dist);
             if(dist <= 0 || dist >= 70){
-                dist = 58.0;
+                dist = 54.0;
             }
         }
         double physicsFormula = 247.58152*Math.pow(dist, 0.5);

@@ -87,10 +87,11 @@ public class TeleopFunctions {
 
 //      ------SHOOTING------
 
-//        if (master.getOpMode().gamepad1.left_bumper) {
-//          cam.resumeStream();
-//          squinting.correctChuddedAim();
-//        }
+        if (master.getOpMode().gamepad1.left_bumper) {
+          cam.resumeStream();
+          squinting.correctChuddedAim();
+          shooter.forceThink();
+        }
 //        else if (master.getOpMode().gamepad1.left_bumper) {
 //          cam.stopStream();
 //        }
