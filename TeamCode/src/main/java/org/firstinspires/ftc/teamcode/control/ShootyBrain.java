@@ -68,6 +68,10 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
     double velPollen =0;
     double velNectar =0;
+    public static double pollenOffset = 0;
+    public static double nectarOffset = 0;
+
+
     int targetID;
 
     Master.TeamColor teamColor;
@@ -278,8 +282,8 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
         double physicsFormula = 247.58152*Math.pow(dist, 0.5);
         //double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
 
-        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - 200;   // not final formula
-        velNectar = overloadNectar != null ? overloadNectar : physicsFormula + 100;
+        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - pollenOffset;   // not final formula
+        velNectar = overloadNectar != null ? overloadNectar : physicsFormula + nectarOffset;  //TODO: 1800 pollen speed makes it
         lastRecalibratedPose = master.getPose();
     }
 

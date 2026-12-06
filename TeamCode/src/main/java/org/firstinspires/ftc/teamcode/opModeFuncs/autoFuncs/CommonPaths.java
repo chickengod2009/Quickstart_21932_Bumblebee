@@ -71,7 +71,7 @@ public class CommonPaths {
     private final Pose point6Control1Blue = poseFactoryBlue.of(119.1947, 31.9578, 0);
     private final Pose point6Control2Blue = poseFactoryBlue.of(101.3551, 94.3251, 0);
     private final Pose point7Blue = poseFactoryBlue.of(86.6907, 116.6223, -29.0731);
-    private final Pose point8Blue = poseFactoryBlue.of(132.1574, 46.3673, -90.5084);
+    private final Pose point8Blue = poseFactoryBlue.of(133.53, 53.86, -90.5084);
     private final Pose point8Control1Blue = poseFactoryBlue.of(132.7353, 111.49, 0);
 
     public Path path1Blue() {
@@ -122,7 +122,7 @@ public class CommonPaths {
     private final Pose point6Control1Red = poseFactoryRed.of(119.1947, 31.9578, 0);
     private final Pose point6Control2Red = poseFactoryRed.of(101.3551, 94.3251, 0);
     private final Pose point7Red = poseFactoryRed.of(86.6907, 116.6223, -29.0731);
-    private final Pose point8Red = poseFactoryRed.of(132.1574, 46.3673, -90.5084);
+    private final Pose point8Red = poseFactoryRed.of(133.53, 53.86, -90.5084);
     private final Pose point8Control1Red = poseFactoryRed.of(132.7353, 111.49, 0);
 
     public Path path1Red() {

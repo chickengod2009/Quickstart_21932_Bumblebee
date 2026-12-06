@@ -31,7 +31,7 @@ public class TeleopFunctions {
   static TelemetryManager telemetryManager;
   private static double driveSpeed;
 
-  private enum STATE {DRIVING, PARKING, DYING}
+  private enum STATE {LIVING, AGING, DYING}
 
   private static STATE state;
 
@@ -39,7 +39,7 @@ public class TeleopFunctions {
   public static void init(MasterTrait master) {
     //TeleopFunctions.master = master;
     follower = master.getFollower();
-    follower.setPose(new Pose(123, 46, Math.toDegrees(-90)));
+    follower.setPose(new Pose(133.53, 53.86, Math.toDegrees(-90)));
     CSensors = master.getColorSensors();
     drive = master.getDrivetrain();
     TeleopFunctions.ramp = new FlowerRamp(master.getMaster());
@@ -50,7 +50,7 @@ public class TeleopFunctions {
     TeleopFunctions.squinting = master.getSquinter();
     TeleopFunctions.telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
     TeleopFunctions.driveSpeed = 1;
-    TeleopFunctions.state = STATE.DRIVING;
+    TeleopFunctions.state = STATE.LIVING;
 
     master.getOpMode().telemetry.setMsTransmissionInterval(500);
     telemetryManager.setUpdateInterval(500);
@@ -75,84 +75,94 @@ public class TeleopFunctions {
     drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
     drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
-      state = STATE.DRIVING;
+      state = STATE.LIVING;
     }
-    if (master.getOpMode().gamepad2.leftTriggerWasPressed()) {
-      state = STATE.PARKING;
+    if (master.getOpMode().gamepad2.leftBumperWasPressed()) {
+      state = STATE.DYING;
+    }
+    if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+      state = STATE.LIVING;
+    }
+    if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+      state = STATE.AGING;
     }
 
     switch (state) {
-      case DRIVING:
+      case LIVING:
         driveSpeed = 1;
-
+        break;
+      case AGING:
+        driveSpeed = .75;
+        break;
+      case DYING:
+        driveSpeed = .4;
+        break;
+    }
 //      ------SHOOTING------
-
-        if (master.getOpMode().gamepad1.left_bumper) {
-          cam.resumeStream();
-          squinting.correctChuddedAim();
-          shooter.forceThink();
-        }
+    cam.resumeStream();
+    if (master.getOpMode().gamepad1.left_bumper) {
+      squinting.correctChuddedAim();
+      shooter.forceThink();
+    }
 //        else if (master.getOpMode().gamepad1.left_bumper) {
 //          cam.stopStream();
 //        }
 
-        if (master.getOpMode().gamepad1.right_bumper) {
-          shooter.activate();
-          telemetryManager.addLine("Activated");
-        }
-        else{
-          shooter.deactivate();
-
-        }
-
-        if (master.getOpMode().gamepad2.dpadLeftWasPressed()) {
-          pollenvectoconf.nectar -= 100;
-          pollenvectoconf.pollen -= 100;
-        }
-        if (master.getOpMode().gamepad2.dpadRightWasPressed()) {
-          pollenvectoconf.nectar += 100;
-          pollenvectoconf.pollen += 100;
-        }
+    if (master.getOpMode().gamepad1.right_bumper) {
+      shooter.activate();
+      telemetryManager.addLine("Activated");
+    }
+    else{
+      shooter.deactivate();
+    }
 
 //      ------FLOWER------
-        if (master.getOpMode().gamepad2.dpadDownWasPressed()) {
-          ramp.setRampPosition(FlowerRamp.DOWN);
-        }
-        if (master.getOpMode().gamepad2.dpadUpWasPressed()) {
-          ramp.setRampPosition(FlowerRamp.UP);
-        }
+    if (master.getOpMode().gamepad2.dpadDownWasPressed()) {
+      ramp.setRampPosition(FlowerRamp.DOWN);
+    }
+    if (master.getOpMode().gamepad2.dpadUpWasPressed()) {
+      ramp.setRampPosition(FlowerRamp.UP);
+    }
 
 
 //       ------INTAKE------
-        if (master.getOpMode().gamepad1.right_trigger >= .5) {
-          intake.setAllPower(Intake.intakeSpeed);
-        }
+    if (master.getOpMode().gamepad1.right_trigger >= .5) {
+      intake.setAllPower(Intake.intakeSpeed);
+    }
 
 
 //      ------EJECT------
-        if (master.getOpMode().gamepad1.a) {
-          intake.setRollerPower(-.2);
-        }
-        if (master.getOpMode().gamepad1.b) {
-          intake.setIntakePower(-.2);
-        }
-        if (master.getOpMode().gamepad1.y) {
-          shooter.setOverloadNectar(-100.0);
-          shooter.setOverloadPollen(-100.0);
-        }
-
+    if (master.getOpMode().gamepad1.a) {
+      intake.setRollerPower(-.2);
+    }
+    if (master.getOpMode().gamepad1.b) {
+      intake.setIntakePower(-.2);
+    }
+    if (master.getOpMode().gamepad1.y) {
+      shooter.setOverloadNectar(-100.0);
+      shooter.setOverloadPollen(-100.0);
+    }
+    else {
+      shooter.setOverloadPollen(null);
+      shooter.setOverloadNectar(null);
+    }
+//      ------OFFSETS------
+    if (master.getOpMode().gamepad2.dpadLeftWasPressed()) {
+      ShootyBrain.pollenOffset -= 100;
+      ShootyBrain.nectarOffset -= 100;
+    }
+    if (master.getOpMode().gamepad2.dpadRightWasPressed()) {
+      ShootyBrain.pollenOffset += 100;
+      ShootyBrain.nectarOffset += 100;
+    }
 
 
 //      ------LOCALIZE------
-        if (master.getOpMode().gamepad2.leftTriggerWasPressed() && master.getOpMode().gamepad2.rightTriggerWasPressed()) {
-          follower.setPose(new Pose(7.8, 8.97, -90));
-        } // bottom right corner
-        break;
+    if (master.getOpMode().gamepad2.leftTriggerWasPressed() && master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+      follower.setPose(new Pose(7.8, 8.97, -90));
+    } // bottom right corner
 
-      case PARKING:
-        driveSpeed = Intake.intakeSpeed;
-        break;
-    }
+
 
     drive.update();
 //  ------UPDATE------
@@ -170,6 +180,7 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addLine("------SHOOTER------");
     master.getOpMode().telemetry.addData("Pollen Vel", shooter.getMortar().getPollenTargetVelocity());
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
+    master.getOpMode().telemetry.addData("Offset", ShootyBrain.pollenOffset);
     master.getOpMode().telemetry.addLine("------WEBCAM------");
     master.getOpMode().telemetry.addData("TagID", squinting.targeting());
     master.getOpMode().telemetry.addData("POS", follower.pose());
