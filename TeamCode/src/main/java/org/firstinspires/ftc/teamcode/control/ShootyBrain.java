@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.control.functionality.DefaultUpdate;
 import org.firstinspires.ftc.teamcode.control.functionality.UtilityObject;
+import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.pollenvectoconf;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
@@ -68,8 +69,8 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
     double velPollen =0;
     double velNectar =0;
-    public static double pollenOffset = 0;
-    public static double nectarOffset = 0;
+    private double pollenOffset = pollenvectoconf.pollenOffset;
+    private double nectarOffset = pollenvectoconf.nectarOffset;
 
 
     int targetID;
@@ -208,7 +209,8 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
             case LAUNCHING:
                 //maintain velocity and keep gate open, maybe keep check of how many balls?
                 checkForRecalibration();
-                this.intake.setAllPower(Intake.intakeSpeed);
+                this.intake.setIntakePower(Intake.intakeSpeed);
+                this.intake.setRollerPower(Intake.feedingSpeed);
 
                 break;
 
@@ -282,7 +284,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
         double physicsFormula = 247.58152*Math.pow(dist, 0.5);
         //double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
 
-        velPollen = overloadPollen != null ? overloadPollen : physicsFormula - pollenOffset;   // not final formula
+        velPollen = overloadPollen != null ? overloadPollen : physicsFormula + pollenOffset;   // not final formula
         velNectar = overloadNectar != null ? overloadNectar : physicsFormula + nectarOffset;  //TODO: 1800 pollen speed makes it
         lastRecalibratedPose = master.getPose();
     }

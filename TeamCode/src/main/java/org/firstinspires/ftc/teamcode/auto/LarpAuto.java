@@ -16,12 +16,14 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.CommonPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "LarpAuto", group = "Autonomous")
 public class LarpAuto extends LinearOpMode {
 
     private Follower follower;
+    private CommonPaths CP;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -64,7 +66,7 @@ public class LarpAuto extends LinearOpMode {
         follower.update();
 
         waitForStart();
-        schedule(autoRoutine());
+        schedule(CP.commonPathsBlue());
 
         while (opModeIsActive()) {
             follower.update();
@@ -73,9 +75,9 @@ public class LarpAuto extends LinearOpMode {
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("Drivetrain", follower.drivetrain.debug());
 
             if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                 telemetry.addData("Path number", follower.pathIndex());
             }
 

@@ -77,13 +77,13 @@ public class TeleopFunctions {
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
       state = STATE.LIVING;
     }
-    if (master.getOpMode().gamepad2.leftBumperWasPressed()) {
+    if (master.getOpMode().gamepad2.aWasPressed()) {
       state = STATE.DYING;
     }
-    if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+    if (master.getOpMode().gamepad2.yWasPressed()) {
       state = STATE.LIVING;
     }
-    if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+    if (master.getOpMode().gamepad2.bWasPressed()) {
       state = STATE.AGING;
     }
 
@@ -147,13 +147,17 @@ public class TeleopFunctions {
       shooter.setOverloadNectar(null);
     }
 //      ------OFFSETS------
-    if (master.getOpMode().gamepad2.dpadLeftWasPressed()) {
-      ShootyBrain.pollenOffset -= 100;
-      ShootyBrain.nectarOffset -= 100;
+    if (master.getOpMode().gamepad2.leftBumperWasPressed()) {
+      pollenvectoconf.pollenOffset -= pollenvectoconf.offsetIncrement;
     }
-    if (master.getOpMode().gamepad2.dpadRightWasPressed()) {
-      ShootyBrain.pollenOffset += 100;
-      ShootyBrain.nectarOffset += 100;
+    if (master.getOpMode().gamepad2.leftTriggerWasPressed()) {
+      pollenvectoconf.nectarOffset -= pollenvectoconf.offsetIncrement;
+    }
+    if (master.getOpMode().gamepad2.rightBumperWasPressed()) {
+      pollenvectoconf.pollenOffset += pollenvectoconf.offsetIncrement;
+    }
+    if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
+      pollenvectoconf.nectarOffset += pollenvectoconf.offsetIncrement;
     }
 
 
@@ -180,7 +184,7 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addLine("------SHOOTER------");
     master.getOpMode().telemetry.addData("Pollen Vel", shooter.getMortar().getPollenTargetVelocity());
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
-    master.getOpMode().telemetry.addData("Offset", ShootyBrain.pollenOffset);
+    master.getOpMode().telemetry.addData("Offset (P-N)", String.valueOf(pollenvectoconf.pollenOffset), pollenvectoconf.nectarOffset);
     master.getOpMode().telemetry.addLine("------WEBCAM------");
     master.getOpMode().telemetry.addData("TagID", squinting.targeting());
     master.getOpMode().telemetry.addData("POS", follower.pose());
