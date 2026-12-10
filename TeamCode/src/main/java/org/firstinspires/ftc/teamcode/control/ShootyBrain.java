@@ -231,7 +231,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
                 break;
         }
 
-        if(master.opmode.gamepad1.left_trigger>=.3 && this.squinty.isActive()); //correctChuddedAim() was removed from this line
+        if(master.opmode.gamepad1.left_trigger>=.3 && this.squinty.isActive()) squinty.correctChuddedAim(); //was removed from this line
         mortar.setPollenVel(velPollen);
         mortar.setNectarVel(velNectar);
         this.gates.update();

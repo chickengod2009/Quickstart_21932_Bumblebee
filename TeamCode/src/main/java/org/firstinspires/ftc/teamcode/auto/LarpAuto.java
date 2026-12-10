@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
@@ -45,18 +45,18 @@ public class LarpAuto extends LinearOpMode {
     private final Pose point8Control1 = poseFactory.of(132.2355, 109.4909, 0);
 
     // Autonomous routine
-    public Command autoRoutine() {
-        return sequential(
-                follow(follower, path1()),
-                follow(follower, path2()),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5()),
-                follow(follower, path6()),
-                follow(follower, path7()),
-                follow(follower, path8())
-        );
-    }
+//    public Command autoRoutine() {
+//        return sequential(
+//                follow(follower, path1()),
+//                follow(follower, path2()),
+//                follow(follower, path3()),
+//                follow(follower, path4()),
+//                follow(follower, path5()),
+//                follow(follower, path6()),
+//                follow(follower, path7()),
+//                follow(follower, path8())
+//        );
+//    }
 
     @Override
     public void runOpMode() {
