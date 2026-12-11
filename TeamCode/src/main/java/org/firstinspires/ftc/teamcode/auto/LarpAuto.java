@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.auto;
 
 import static com.pedropathing.api.Paths.*;
+
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -13,17 +15,39 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.control.ShootyBrain;
+import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
 import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.CommonPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
+import org.firstinspires.ftc.teamcode.subsystems.Gate;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Master;
+import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
+import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Squinting;
+import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Webcam;
 
-@Autonomous(name = "LarpAuto", group = "Autonomous")
-public class LarpAuto extends LinearOpMode {
 
-    private Follower follower;
-    private CommonPaths CP;
+public class LarpAuto extends LinearOpMode{
+
+    MasterTrait master;
+    Follower follower;
+    Squinting squinting;
+    //Webcam cam;
+    Gate gate;
+    Intake intake;
+    ColorSensors CSensors;
+    FlowerRamp ramp;
+    ShootyBrain shooter;
+    Webcam cam;
+    Timer flowerTimer, shootTimer, gateTimer;
+    CommonPaths CP;
+    public boolean shooting;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -44,26 +68,33 @@ public class LarpAuto extends LinearOpMode {
     private final Pose point8 = poseFactory.of(132.0325, 47.6168, -90.188);
     private final Pose point8Control1 = poseFactory.of(132.2355, 109.4909, 0);
 
-    // Autonomous routine
-//    public Command autoRoutine() {
-//        return sequential(
-//                follow(follower, path1()),
-//                follow(follower, path2()),
-//                follow(follower, path3()),
-//                follow(follower, path4()),
-//                follow(follower, path5()),
-//                follow(follower, path6()),
-//                follow(follower, path7()),
-//                follow(follower, path8())
-//        );
-//    }
+     //Autonomous routine
+    public Command autoRoutine() {
+        return sequential(
+                follow(follower, path1()),
+                follow(follower, path2()),
+                follow(follower, path3()),
+                follow(follower, path4()),
+                follow(follower, path5()),
+                follow(follower, path6()),
+                follow(follower, path7()),
+                follow(follower, path8())
+        );
+    }
 
-    @Override
-    public void runOpMode() {
+
+
+
+        @Override
+        public void runOpMode(/*MasterTrait master*/) throws InterruptedException{
+        this.master = master;
+        CP = new CommonPaths(master.getMaster(), Master.TeamColor.BLUE);
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
+        follower = master.getFollower();
         follower.setPose(start);
         follower.update();
+
+
 
         waitForStart();
         schedule(CP.commonPathsBlue());
@@ -116,4 +147,7 @@ public class LarpAuto extends LinearOpMode {
     public Path path8() {
         return Paths.curve(point7, point8Control1, point8).tangent();
     }
+
+
+
 }

@@ -170,7 +170,7 @@ public class TeleopWithoutWheelsTest extends OpMode {
         telemetry.addData("Error", "%.2f", error);
         telemetry.addData("-------------------", 0);
         telemetry.addData("Tuning P or Flywheel1 Vel" , "%.4f (D-Pad U/D", P);
-        telemetry.addData("Tuning F or Flywheel2 Vel", "%.4f (D-Pad L/R", F);
+        telemetry.addData("Tuning F or Flywheel1 Vel", "%.4f (D-Pad L/R", F);
         telemetry.addData("Step Size", "%.4f (B Button", stepSizes[stepIndex]);
 
 

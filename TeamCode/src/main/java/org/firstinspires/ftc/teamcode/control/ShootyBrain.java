@@ -174,6 +174,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
                 think();
                 this.state = ShootingState.FIRING_UP_AND_AIMING;
                 mortar.prime();
+                gateTimer.reset();
 
                 break;
             case FIRING_UP_AND_AIMING:
@@ -181,7 +182,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
                 //if (poisonedState){poisonedState = false; state = ShootingState.THINKING; break;}
 
-                if (((Math.abs(mortar.getVelPollen() - velPollen) <= 100 && Math.abs(mortar.getVelNectar() - velNectar) <= 100 && correctAngle())) || forceShoot){
+                if (((Math.abs(mortar.getVelPollen() - velPollen) <= 100 /*&& Math.abs(mortar.getVelNectar() - velNectar) <= 100 */&& correctAngle())) || forceShoot){
 
                     this.state = ShootingState.OPENING;
                     this.gates.setAllPosition("open");
@@ -192,6 +193,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
                     this.state = ShootingState.THINKING;
                     break;
                 }
+                intake.setAllPower(0);
 
 
 
@@ -209,9 +211,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
             case LAUNCHING:
                 //maintain velocity and keep gate open, maybe keep check of how many balls?
                 checkForRecalibration();
-                this.intake.setIntakePower(Intake.intakeSpeed);
-                this.intake.setRollerPower(Intake.feedingSpeed);
-
+                this.intake.setAllPower(Intake.intakeSpeed);
                 break;
 
             case SHUTOFF:
@@ -281,11 +281,12 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
                 dist = 54.0;
             }
         }
-        double physicsFormula = 247.58152*Math.pow(dist, 0.5);
+        //242.68272
+        double physicsFormula = 243.89987*Math.pow(dist, 0.5);
         //double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
 
         velPollen = overloadPollen != null ? overloadPollen : physicsFormula + pollenOffset;   // not final formula
-        velNectar = overloadNectar != null ? overloadNectar : physicsFormula + nectarOffset;  //TODO: 1800 pollen speed makes it
+        velNectar = overloadNectar != null ? overloadNectar : 2700;  //TODO: 1800 pollen speed makes it
         lastRecalibratedPose = master.getPose();
     }
 

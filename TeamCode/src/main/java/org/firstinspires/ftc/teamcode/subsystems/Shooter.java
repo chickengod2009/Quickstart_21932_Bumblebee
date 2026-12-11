@@ -12,8 +12,8 @@ public class Shooter {
     public static double THRESH = 25;
     public static double OFF = 0, MAX = 1, NORMAL = 0.6, WAIT = 1500;
     public static double slope = 5.9343, closeB = 1015, farB = 1285;
-    public static double p = 27, i = 0, d = 0, f = 18;
-    public static double p2 = 25, i2 = 0, d2 = 0, f2 = 16;
+    public static double p = 21, i = 0, d = 0, f = 13;
+    public static double p2 = 22, i2 = 0, d2 = 0, f2 = 11.9;
 
 
 
@@ -105,7 +105,7 @@ public class Shooter {
                 this.flyMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 this.flyMotor.setPower(0);
                 this.flyMotor2.setPower(0);
-                if(Math.abs(flyMotor.getVelocity()) <= Math.abs(vel/2) || Math.abs(flyMotor2.getVelocity()) <= Math.abs(vel2/2  )){
+                if(Math.abs(flyMotor.getVelocity()) <= Math.abs(vel/2) || Math.abs(flyMotor2.getVelocity()) <= Math.abs(vel2/4  )){
                     mode = Mode.coast;
                 }
                break;
@@ -113,8 +113,8 @@ public class Shooter {
                 this.flyMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 this.flyMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 flyMotor.setVelocity(vel/2);
-                flyMotor2.setVelocity(vel2/2);
-                if(Math.abs(flyMotor.getVelocity()) >= Math.abs(vel/2) && Math.abs(flyMotor2.getVelocity()) >= Math.abs(vel2/2)){
+                flyMotor2.setVelocity(vel2/4);
+                if(Math.abs(flyMotor.getVelocity()) >= Math.abs(vel/2) && Math.abs(flyMotor2.getVelocity()) >= Math.abs(vel2/4)){
                     mode = Mode.relaxed;
 
                 }

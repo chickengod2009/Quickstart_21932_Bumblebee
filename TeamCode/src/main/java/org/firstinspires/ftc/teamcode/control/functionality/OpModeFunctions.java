@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.control.functionality;
 
+import org.firstinspires.ftc.teamcode.auto.LarpAuto;
 import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.Auton_One;
 import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.Auton_Two;
 import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.TeleopFunctions;

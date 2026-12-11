@@ -398,14 +398,14 @@ public class CommonPaths {
     public Command pathTest() {
 
         return sequential(
-                follow(follower, path1Blue())
-//                follow(follower, path2Blue()),
-//                follow(follower, path3Blue()),
-//                follow(follower, path4Blue()),
-//                follow(follower, path5Blue()),
-//                follow(follower, path6Blue()),
-//                follow(follower, path7Blue()),
-//                follow(follower, path8Blue())
+                follow(follower, path1Blue()),
+                follow(follower, path2Blue()),
+                follow(follower, path3Blue()),
+                follow(follower, path4Blue()),
+                follow(follower, path5Blue()),
+                follow(follower, path6Blue()),
+                follow(follower, path7Blue()),
+                follow(follower, path8Blue())
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }

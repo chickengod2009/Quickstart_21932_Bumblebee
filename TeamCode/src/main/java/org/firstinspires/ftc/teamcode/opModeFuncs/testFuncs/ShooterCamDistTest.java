@@ -29,7 +29,7 @@ public class ShooterCamDistTest {
     public static double targetVel2;
     private static int tag = 0;
 
-    static double[] stepSizes = {50.0, 10.0, 1.0, 0.5, 0.05, .005, .0005};
+    static double[] stepSizes = {1000.0, 100.0, 50.0, 10.0, 1.0, 0.5, 0.05, .005, .0005};
     private static int[] targetTag = {31, 36, 39, 44,};
 
     static int stepIndex = 1;
@@ -53,9 +53,9 @@ public class ShooterCamDistTest {
         Flywheel2 = master.getOpMode().hardwareMap.get(DcMotorEx.class, "flyMotor2");
         Flywheel1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         Flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Flywheel1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(27, 0, 0, 13));
+        Flywheel1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(21, 0, 0, 13));
         Flywheel1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        Flywheel2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(25, 0, 0, 12));
+        Flywheel2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(22, 0, 0, 11.9));
         Flywheel2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
         //distFromGoal = new DistFromGoal(master.getMaster());
