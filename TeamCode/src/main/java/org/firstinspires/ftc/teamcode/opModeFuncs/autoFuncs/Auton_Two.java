@@ -39,7 +39,7 @@ public class Auton_Two {
     }
 
     public static void start(MasterTrait master) {
-        schedule(CP.pathTest());
+        schedule(CP.commonPathsBlue());
     }
 
     public static void loop(MasterTrait master) {
