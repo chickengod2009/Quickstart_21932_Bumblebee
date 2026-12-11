@@ -97,7 +97,7 @@ public class LarpAuto extends LinearOpMode{
 
 
         waitForStart();
-        schedule(CP.commonPathsBlue());
+        schedule(autoRoutine());
 
         while (opModeIsActive()) {
             follower.update();
