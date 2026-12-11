@@ -34,7 +34,7 @@ public class Drivetrain implements UtilityObject, DefaultUpdate {
         backRight  = master.get("backRightMotor");
 
 
-        Master.reverse(new HardwareDevice[] {frontLeft, backLeft, frontRight, backRight});
+        Master.reverse(new HardwareDevice[] {frontLeft, backLeft});
         frontRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         frontLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -80,8 +80,8 @@ public class Drivetrain implements UtilityObject, DefaultUpdate {
 
         frontLeft.setPower( (y - x - turn) / denom * speedMult);
         backLeft.setPower(  (y + x - turn) / denom * speedMult);
-        frontRight.setPower((y + x + turn) / denom * speedMult);
-        backRight.setPower( (y - x + turn) / denom * speedMult);
+        frontRight.setPower(-(y + x + turn) / denom * speedMult);
+        backRight.setPower( -(y - x + turn) / denom * speedMult);
 
         lastPriority=0;
         rx= 0;

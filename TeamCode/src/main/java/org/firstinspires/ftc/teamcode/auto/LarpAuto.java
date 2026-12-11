@@ -22,6 +22,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.control.ShootyBrain;
 import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
+import org.firstinspires.ftc.teamcode.control.functionality.OpModeFunctions;
 import org.firstinspires.ftc.teamcode.opModeFuncs.autoFuncs.CommonPaths;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
@@ -32,10 +33,11 @@ import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Squinting;
 import org.firstinspires.ftc.teamcode.subsystems.ShillapoforWebcam.Webcam;
 
-
+@Autonomous
 public class LarpAuto extends LinearOpMode{
 
-    MasterTrait master;
+    Master master;
+//    MasterTrait masterTrait;
     Follower follower;
     Squinting squinting;
     //Webcam cam;
@@ -86,8 +88,9 @@ public class LarpAuto extends LinearOpMode{
 
 
         @Override
-        public void runOpMode(/*MasterTrait master*/) throws InterruptedException{
-        this.master = master;
+        public void runOpMode(/*MasterTrait masterTrait*/) throws InterruptedException{
+        master = new Master(this, Master.TeamColor.BLUE, OpModeFunctions.AUTON_TWO);
+        //this.masterTrait = masterTrait;
         CP = new CommonPaths(master.getMaster(), Master.TeamColor.BLUE);
         Scheduler.reset();
         follower = master.getFollower();
@@ -97,7 +100,7 @@ public class LarpAuto extends LinearOpMode{
 
 
         waitForStart();
-        schedule(autoRoutine());
+        schedule(CP.commonPaths());
 
         while (opModeIsActive()) {
             follower.update();

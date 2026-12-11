@@ -25,7 +25,7 @@ public class Squinting {
 
     public Squinting (Master master) {
         webcam = master.getWebcam();
-        drive = master.getDrivetrain();
+//        drive = master.getDrivetrain();
     }
 
     public void aiming() {

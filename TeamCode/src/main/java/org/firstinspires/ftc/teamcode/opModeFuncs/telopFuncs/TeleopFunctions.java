@@ -65,6 +65,7 @@ public class TeleopFunctions {
 
     cam.stopStream();
     TeleopFunctions.ramp.setRampPosition(FlowerRamp.UP);
+    state = STATE.AGING;
   }
 
 
@@ -74,9 +75,7 @@ public class TeleopFunctions {
 //    shooter.setOverloadNectar(pollenvectoconf.nectar);
     drive.setDrive(master.getOpMode().gamepad1.left_stick_x, master.getOpMode().gamepad1.left_stick_y);
     drive.setAimTurn(master.getOpMode().gamepad1.right_stick_x, 5);
-    if (master.getOpMode().gamepad2.left_trigger>.2 ) {
-      state = STATE.LIVING;
-    }
+
     if (master.getOpMode().gamepad2.aWasPressed()) {
       state = STATE.DYING;
     }
