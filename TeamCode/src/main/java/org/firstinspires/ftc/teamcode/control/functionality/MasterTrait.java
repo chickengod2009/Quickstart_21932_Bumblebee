@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.control.ShootyBrain;
+import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.Pollenvectoconf;
 import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
@@ -49,6 +50,8 @@ public interface MasterTrait {
     Webcam getWebcam();
 
     Gate getGate();
+
+    Pollenvectoconf getPollenvectoconf();
 
 
 

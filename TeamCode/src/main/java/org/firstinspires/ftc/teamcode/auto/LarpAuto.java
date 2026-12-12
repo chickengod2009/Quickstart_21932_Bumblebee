@@ -74,8 +74,10 @@ public class LarpAuto extends LinearOpMode{
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
+                drainBalls,
                 follow(follower, path2()),
                 follow(follower, path3()),
+                drainBalls,
                 follow(follower, path4()),
                 follow(follower, path5()),
                 follow(follower, path6()),
@@ -92,6 +94,16 @@ public class LarpAuto extends LinearOpMode{
         master = new Master(this, Master.TeamColor.BLUE, OpModeFunctions.AUTON_TWO);
         //this.masterTrait = masterTrait;
         CP = new CommonPaths(master.getMaster(), Master.TeamColor.BLUE);
+        gate = master.getGate();
+        cam = master.getWebcam();
+        CSensors = master.colorSensors;
+        intake = master.getIntake();
+        ramp = new FlowerRamp(master);
+        shooter = master.getShootyBrain();
+        shooting = false;
+        flowerTimer = new Timer();
+        shootTimer = new Timer();
+        squinting = master.getSquinter();
         Scheduler.reset();
         follower = master.getFollower();
         follower.setPose(start);
@@ -110,6 +122,8 @@ public class LarpAuto extends LinearOpMode{
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
             telemetry.addData("Drivetrain", follower.drivetrain.debug());
+            telemetry.addData("Shooting", CP.shooting);
+
 
             if (follower.currentPath() != null) {
                 telemetry.addData("Path number", follower.pathIndex());
@@ -152,5 +166,21 @@ public class LarpAuto extends LinearOpMode{
     }
 
 
+    Command drainBalls = Command.build()
+            .setStart(() -> {
+                shooting = true;
+                cam.resumeStream();
+                shootTimer.reset();
+                shooter.activate();
+            })
+            .setExecute(() -> {
 
+            })
+            .setDone(() -> shootTimer.seconds() > 5)
+            .setEnd(endCondition -> {
+                shooter.deactivate();
+                gate.setAllPosition("close");
+                shooting = false;
+                intake.setAllPower(0);
+            });
 }

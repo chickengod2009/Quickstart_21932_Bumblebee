@@ -21,7 +21,7 @@ public class Auton_One {
     static CommonPaths CP;
     static ColorSensors CSensors;
     static Intake intake;
-    static Shooter shooter;
+    //static Shooter shooter;
     static private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     public final Pose endPose = poseFactory.of(123, 46, -90);
@@ -35,13 +35,13 @@ public class Auton_One {
         CP = new CommonPaths(master.getMaster(), Master.getTeam());
         CSensors = master.getColorSensors();
         intake = master.getIntake();
-        shooter = new Shooter(master.getMaster());
+        //shooter = new Shooter(master.getMaster());
         follower.update();
     }
 
     public static void start(MasterTrait master) {
-        shooter.setPollenVel(2350);
-        shooter.setNectarVel(2500);
+//        shooter.setPollenVel(2350);
+//        shooter.setNectarVel(2500);
         schedule(CP.commonPaths());
     }
 
@@ -53,12 +53,14 @@ public class Auton_One {
 //            intake.setAllPower(Intake.intakeSpeed);
 //        }
         follower.update();
+        master.getShootyBrain().update();
         Scheduler.execute();
         // add your other methods needed in the loop here
         master.getOpMode().telemetry.addData("X", follower.pose().x());
         master.getOpMode().telemetry.addData("Y", follower.pose().y());
         master.getOpMode().telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         master.getOpMode().telemetry.addData("Follower Mode", follower.mode());
+        master.getOpMode().telemetry.addData("Follower Index" , follower.pathIndex());
         master.getOpMode().telemetry.update();
     }
 

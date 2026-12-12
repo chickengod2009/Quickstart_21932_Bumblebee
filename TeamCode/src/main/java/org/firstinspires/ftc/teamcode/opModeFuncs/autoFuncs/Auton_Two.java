@@ -19,7 +19,7 @@ public class Auton_Two {
     static CommonPaths CP;
     static ColorSensors CSensors;
     static Intake intake;
-    static Shooter shooter;
+    //static Shooter shooter;
     static private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     public final Pose endPose = poseFactory.of(123, 46, -90);
@@ -33,24 +33,29 @@ public class Auton_Two {
         CP = new CommonPaths(master.getMaster(), Master.getTeam());
         CSensors = master.getColorSensors();
         intake = master.getIntake();
-        shooter = new Shooter(master.getMaster());
+        //shooter = new Shooter(master.getMaster());
         Scheduler.reset();
         follower.update();
+        master.getPollenvectoconf().setPollenOffset(-50);
+
     }
 
     public static void start(MasterTrait master) {
-        schedule(CP.commonPathsBlue());
+        schedule(CP.commonPaths_V2());
     }
 
     public static void loop(MasterTrait master) {
-//        if (!CP.shooting || CSensors.bladderFullOfPollen() || CSensors.bladderFullOfNectar()) {
-//            intake.setAllPower(0);
-//        }
-//        else {
-//            intake.setAllPower(Intake.intakeSpeed);
-//        }
+        if (!CP.shooting) {
+            intake.setAllPower(Intake.intakeSpeed);
+        }
+
+        master.getShootyBrain().update();
+        master.getShootyBrain().forceThink();
+        intake.update();
         follower.update();
         Scheduler.execute();
+
+
         // add your other methods needed in the loop here
         master.getOpMode().telemetry.addData("Path", follower.currentPath() == CP.path1Blue());
         master.getOpMode().telemetry.addData("Drivetrain Power by Wheel", follower.drivetrain.debug().toString());
@@ -59,6 +64,7 @@ public class Auton_Two {
         master.getOpMode().telemetry.addData("X", follower.pose().x());
         master.getOpMode().telemetry.addData("Y", follower.pose().y());
         master.getOpMode().telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        master.getOpMode().telemetry.addData("Follower Index" , follower.pathIndex());
         master.getOpMode().telemetry.update();
     }
 

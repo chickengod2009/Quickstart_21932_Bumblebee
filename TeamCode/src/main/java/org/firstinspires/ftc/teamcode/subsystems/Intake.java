@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.control.functionality.DefaultUpdate;
 public class Intake implements Loggable, DefaultUpdate {
     private DcMotorEx intake;
     private DcMotorEx rollers;
-    public static double intakeSpeed = .4, feedingSpeed = .4;
+    public static double intakeSpeed = .4, feedingSpeed = .8;
 
     private double intakePower, rollerPower;
     private Master master;

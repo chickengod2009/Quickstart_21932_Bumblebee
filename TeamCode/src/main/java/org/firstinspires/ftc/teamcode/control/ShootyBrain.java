@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.control.functionality.DefaultUpdate;
 import org.firstinspires.ftc.teamcode.control.functionality.UtilityObject;
-import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.pollenvectoconf;
+import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.Pollenvectoconf;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Master;
@@ -69,8 +69,6 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
 
     double velPollen =0;
     double velNectar =0;
-    private double pollenOffset = pollenvectoconf.pollenOffset;
-    private double nectarOffset = pollenvectoconf.nectarOffset;
 
 
     int targetID;
@@ -81,6 +79,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
     Pose lastRecalibratedPose = new Pose(0,0);
     final Master master;
     final Intake intake;
+    private final Pollenvectoconf pollenvectoconf;
 
     public ShootyBrain(Master master){
         state = ShootingState.IDLE;
@@ -88,6 +87,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
         this.teamColor = Master.getTeam();
         this.gates = new Gate(master);
         this.master = master;
+        pollenvectoconf = master.getPollenvectoconf();
         squinty = master.getSquinter();
         intake= master.getIntake();
     }
@@ -101,7 +101,7 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
         this.master = master;
 
         this.gates = new Gate(master);
-
+        pollenvectoconf = master.getPollenvectoconf();
         squinty = master.getSquinter();
         intake= master.getIntake();
 
@@ -211,13 +211,15 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
             case LAUNCHING:
                 //maintain velocity and keep gate open, maybe keep check of how many balls?
                 checkForRecalibration();
-                this.intake.setAllPower(Intake.intakeSpeed);
+                this.intake.setIntakePower(Intake.intakeSpeed);
+                this.intake.setRollerPower(Intake.feedingSpeed);
                 break;
 
             case SHUTOFF:
 
                 this.state = ShootingState.CLOSING;
                 this.gateTimer.reset();
+                this.update();
 
             break;
 
@@ -285,8 +287,8 @@ public class ShootyBrain implements UtilityObject, DefaultUpdate {
         double physicsFormula = 243.89987*Math.pow(dist, 0.5);
         //double webcamFormula = 0.000630644 * Math.pow(dist, 4)-0.0895084 * Math.pow(dist,3) +3.57031 * Math.pow(dist, 2)+3.35324 *dist +0.00925314;
 
-        velPollen = overloadPollen != null ? overloadPollen : physicsFormula + pollenOffset;   // not final formula
-        velNectar = overloadNectar != null ? overloadNectar : 2700;  //TODO: 1800 pollen speed makes it
+        velPollen = overloadPollen != null ? overloadPollen : physicsFormula + pollenvectoconf.getPollenOffset();   // not final formula
+        velNectar = overloadNectar != null ? overloadNectar : 2700 + pollenvectoconf.getNectarOffset();  //TODO: 1800 pollen speed makes it
         lastRecalibratedPose = master.getPose();
     }
 

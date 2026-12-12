@@ -4,20 +4,27 @@ import static com.pedropathing.api.Paths.*;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.config.Modifier;
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 import com.pedropathing.utils.Timer;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.branch;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.control.ShootyBrain;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerRamp;
 import org.firstinspires.ftc.teamcode.subsystems.Gate;
@@ -36,8 +43,6 @@ public class CommonPaths {
     public enum Pos{
         ShootingClose,
         ShootingFar,
-        FlowerClose,
-        FlowerFar,
         ELSE
     }
     Master master;
@@ -59,20 +64,20 @@ public class CommonPaths {
     //BLUE POSES
     private final PoseFactory poseFactoryBlue = PoseFactory.degrees();
 
-    private final Pose bluePose = poseFactoryBlue.of(86.8, 132.4, -90);
-    private final Pose path1Blue = poseFactoryBlue.of(87, 116, 180);
-    private final Pose point2Blue = poseFactoryBlue.of(132.9056, 133.5509, 1.0905);
-    private final Pose point2Control1Blue = poseFactoryBlue.of(104.1254, 133.0031, 0);
-    private final Pose point3Blue = poseFactoryBlue.of(85.6256, 22.9161, 0.1694);
+    private final Pose bluePose = poseFactoryBlue.of(85.5506, 133.8993, 180);
+    private final Pose path1Blue = poseFactoryBlue.of(85.5007, 124.6212, 180);
+    private final Pose point2Blue = poseFactoryBlue.of(132.6558, 134.4255, 0.2387);
+    private final Pose point2Control1Blue = poseFactoryBlue.of(91.1311, 134.2525, 0);
+    private final Pose point3Blue = poseFactoryBlue.of(85.2508, 18.4181, 9.0554);
     private final Pose point3Control1Blue = poseFactoryBlue.of(114, 23, 0);
     private final Pose point4Blue = poseFactoryBlue.of(94.4349, 13.5827, -90);
     private final Pose point5StartBlue = poseFactoryBlue.of(94.4349, 13.5827, -90);
-    private final Pose point5Blue = poseFactoryBlue.of(86.3481, 22.4689, 0);
+    private final Pose point5Blue = poseFactoryBlue.of(85.5985, 18.0958, 0);
     private final Pose point6Blue = poseFactoryBlue.of(127.57, 93.8943, -0.9416);
     private final Pose point6Control1Blue = poseFactoryBlue.of(119.1947, 31.9578, 0);
     private final Pose point6Control2Blue = poseFactoryBlue.of(101.3551, 94.3251, 0);
     private final Pose point7StartBlue = poseFactoryBlue.of(127.57, 93.8943, 0);
-    private final Pose point7Blue = poseFactoryBlue.of(86.6907, 116.6223, 180);
+    private final Pose point7Blue = poseFactoryBlue.of(85.4412, 124.119, 180);
     private final Pose point8Blue = poseFactoryBlue.of(132.0325, 47.6168, -90.188);
     private final Pose point8Control1Blue = poseFactoryBlue.of(132.2355, 109.4909, 0);
     public Path path1Blue() {
@@ -80,51 +85,69 @@ public class CommonPaths {
     }
 
     public Path path2Blue() {
-        return Paths.curve(path1Blue, point2Control1Blue, point2Blue).tangent();
+        return Paths.curve(follower.pose(), point2Control1Blue, point2Blue).tangent()
+                .with(Constants.foresightConfig.maxPathSpeed.at(.5));
     }
 
     public Path path3Blue() {
-        return Paths.curve(point2Blue, point3Control1Blue, point3Blue).reverseTangent();
+        return Paths.curve(follower.pose(), point3Control1Blue, point3Blue).heading(Interpolator.piecewise().until(.7, Interpolator.tangent.reverse()).until(1, Interpolator.linear(follower.pose().heading(), 0)));
     }
 
     public Path path4Blue() {
-        return Paths.line(point3Blue, point4Blue).constant(point4Blue);
+        return Paths.line(follower.pose(), point4Blue).constant(point4Blue);
+    }
+
+    public Path path4BlueSpecial() {
+
+        switch (this.position){
+            case ShootingFar:
+                return Paths.line(follower.pose(), point4Blue).constant(point4Blue);
+            case ShootingClose:
+                return Paths.curve(follower.pose(),new Pose(153.05,90.28), point4Blue)
+                        .constant(point4Blue);//.heading(Interpolator.piecewise().until(.7, Interpolator.tangent).until(1, Interpolator.linear(follower.pose(), point4Blue)));
+        }
+
+        return null;
+
+
     }
 
     public Path path5Blue() {
-        return Paths.line(point5StartBlue, point5Blue).linear(point5StartBlue, point5Blue);
+        return Paths.line(follower.pose(), point5Blue).linear(point5StartBlue, point5Blue);
     }
 
     public Path path6Blue() {
-        return Paths.curve(point5Blue, point6Control1Blue, point6Control2Blue, point6Blue).tangent();
+        return Paths.curve(follower.pose(), point6Control1Blue, point6Control2Blue, point6Blue).tangent();
     }
 
     public Path path7Blue() {
-        return Paths.line(point7StartBlue, point7Blue).linear(point7StartBlue, point7Blue);
+        return Paths.line(follower.pose(), point7Blue).linear(point7StartBlue, point7Blue);
     }
 
     public Path path8Blue() {
-        return Paths.curve(point7Blue, point8Control1Blue, point8Blue).tangent();
+        return Paths.curve(follower.pose(), point8Control1Blue, point8Blue).tangent();
     }
 
 
     //RED POSES
-    private final PoseFactory poseFactoryRed = PoseFactory.degrees().mirrorX(70.75).mirrorX(70.75);
+    private final PoseFactory poseFactoryRed = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose redPose = poseFactoryRed.of(86.8, 132.4, -90);
-    private final Pose path1Red = poseFactoryRed.of(87, 116, 180);
-    private final Pose point2Red = poseFactoryRed.of(132.9056, 133.5509, 1.0905);
-    private final Pose point2Control1Red = poseFactoryRed.of(104.1254, 133.0031, 0);
-    private final Pose point3Red = poseFactoryRed.of(85.6256, 22.9161, -179.8306);
+    private final Pose redPose = poseFactoryRed.of(85.5506, 133.8993, 180);
+    private final Pose path1Red = poseFactoryRed.of(85.5007, 124.6212, 180);
+    private final Pose point2Red = poseFactoryRed.of(132.6558, 134.4255, 0.2387);
+    private final Pose point2Control1Red = poseFactoryRed.of(91.1311, 134.2525, 0);
+    private final Pose point3Red = poseFactoryRed.of(85.2508, 18.4181, 9.0554);
     private final Pose point3Control1Red = poseFactoryRed.of(114, 23, 0);
     private final Pose point4Red = poseFactoryRed.of(94.4349, 13.5827, -90);
-    private final Pose point5Red = poseFactoryRed.of(86.3481, 22.4689, -47.6966);
+    private final Pose point5StartRed = poseFactoryRed.of(94.4349, 13.5827, -90);
+    private final Pose point5Red = poseFactoryRed.of(85.5985, 18.0958, 0);
     private final Pose point6Red = poseFactoryRed.of(127.57, 93.8943, -0.9416);
     private final Pose point6Control1Red = poseFactoryRed.of(119.1947, 31.9578, 0);
     private final Pose point6Control2Red = poseFactoryRed.of(101.3551, 94.3251, 0);
-    private final Pose point7Red = poseFactoryRed.of(86.6907, 116.6223, -29.0731);
-    private final Pose point8Red = poseFactoryRed.of(133.53, 53.86, -90.5084);
-    private final Pose point8Control1Red = poseFactoryRed.of(132.7353, 111.49, 0);
+    private final Pose point7StartRed = poseFactoryRed.of(127.57, 93.8943, 0);
+    private final Pose point7Red = poseFactoryRed.of(85.4412, 124.119, 180);
+    private final Pose point8Red = poseFactoryRed.of(132.0325, 47.6168, -90.188);
+    private final Pose point8Control1Red = poseFactoryRed.of(132.2355, 40, 0);
 
     public Path path1Red() {
         return Paths.line(redPose, path1Red).linear(redPose, path1Red);
@@ -141,6 +164,20 @@ public class CommonPaths {
     public Path path4Red() {
         return Paths.line(point3Red, point4Red).constant(point4Red);
     }
+    public Path path4RedSpecial() {
+
+        switch (this.position){
+            case ShootingFar:
+                return Paths.line(follower.pose(), point4Red).constant(point4Red);
+            case ShootingClose:
+                return Paths.curve(follower.pose(),new Pose(46,130), point4Red)
+                        .constant(point4Red);//.heading(Interpolator.piecewise().until(.7, Interpolator.tangent).until(1, Interpolator.linear(follower.pose(), point4Blue)));
+        }
+
+        return null;
+
+
+    }
 
     public Path path5Red() {
         return Paths.line(point4Red, point5Red).reverseTangent();
@@ -151,7 +188,7 @@ public class CommonPaths {
     }
 
     public Path path7Red() {
-        return Paths.line(point6Red, point7Red).reverseTangent();
+        return Paths.line(point7StartRed, point7Red).linear(point7StartRed, point7Red);
     }
 
     public Path path8Red() {
@@ -204,7 +241,7 @@ public class CommonPaths {
         }).setDone(
                 () -> !follower.isBusy()
         ).raceWith(
-                Commands.waitUntil(() -> pathTimer.seconds() >= 10)
+                waitUntil(() -> pathTimer.seconds() >= 10)
         ).setEnd(
                 (end) -> {
                     switch (end){
@@ -238,10 +275,10 @@ public class CommonPaths {
             .setExecute(() -> {
 
             })
-            .setDone(() -> shootTimer.seconds() > 5)
+            .setDone(() -> shootTimer.seconds() > 3.5)
             .setEnd(endCondition -> {
                 shooter.deactivate();
-                gate.setAllPosition("close");
+                //gate.setAllPosition("close");
                 shooting = false;
                 intake.setAllPower(0);
             });
@@ -257,29 +294,29 @@ public class CommonPaths {
 
 
     private Path specialTopBlue(){
-        Pose cp1 = new Pose(110, 10);
-        Pose cp2 = new Pose(141, 82);
-        Pose cp3 = new Pose(108,104);
+        Pose cp1 = new Pose(110, 10,180);
+        Pose cp2 = new Pose(141, 82, 180);
+        Pose cp3 = new Pose(108,104, 180);
         return curve(
                 follower.pose(),
                 cp1,
                 cp2,
                 cp3,
-                new Pose(86, 116)
-        ).linear(follower.pose().heading(),Math.toRadians(90));
+                new Pose(86, 116, 180)
+        ).heading(Interpolator.piecewise().until(.65, Interpolator.tangent).until(1, Interpolator.linear(follower.pose().heading(), Math.toRadians(180))));
     }
     private Path specialTopRed(){
         PoseFactory fact = new PoseFactory((Pose pose) -> pose, true).mirrorX(71);
-        Pose cp1 = fact.of(110, 10, 0);
-        Pose cp2 = fact.of(141, 82,0);
-        Pose cp3 =  fact.of(108,104, 0);
+        Pose cp1 = fact.of(110, 10, 180);
+        Pose cp2 = fact.of(141, 82,180);
+        Pose cp3 =  fact.of(108,104, 180);
         return curve(
                 follower.pose(),
                 cp1,
                 cp2,
                 cp3,
-                fact.of(86, 116, 0)
-        ).linear(follower.pose().heading(),Math.toRadians(90));
+                fact.of(86, 116, 180)
+        ).heading(Interpolator.piecewise().until(.65, Interpolator.tangent).until(1, Interpolator.linear(follower.pose().heading(), Math.toRadians(180))));
     }
 
     private Path specialBottomBlue(){
@@ -292,8 +329,8 @@ public class CommonPaths {
                 cp1,
                 cp2,
                 cp3,
-                fact.of(86, 116,0 )
-        ).linear(follower.pose().heading(),Math.toRadians(-90));
+                fact.of(86, 125,0 )
+        ).heading(Interpolator.piecewise().until(.65, Interpolator.tangent).until(1, Interpolator.linear(follower.pose().heading(), 0)));
     }
     private Path specialBottomRed(){
         PoseFactory fact = new PoseFactory((Pose pose) -> pose, true).mirrorY(71).mirrorX(71);
@@ -306,7 +343,11 @@ public class CommonPaths {
                 cp2,
                 cp3,
                 fact.of(86, 116, 0)
-        ).linear(follower.pose().heading(),Math.toRadians(-90));
+        ).heading(Interpolator.piecewise().until(.65, Interpolator.tangent).until(1, Interpolator.linear(follower.pose().heading(), 0)));
+    }
+
+    public Path assumePosition180(){
+        return line(follower.pose(), new Pose(follower.pose().x(), follower.pose().y(), 180));
     }
 //    private Path flowerShoot1() {
 //        return path(toFlower1(), toScore2());
@@ -317,7 +358,24 @@ public class CommonPaths {
 //    }
 
 
+    public Path specialParkBlue(){
 
+        return curve(follower.pose(), new Pose(142,110), point8Blue).tangent();
+
+
+    }
+    public Path specialParkRed(){
+
+        switch (position){
+            case ShootingClose:
+                return curve(follower.pose(), new Pose(13,30), point8Blue).tangent();
+            case ShootingFar:
+                return line(follower.pose(), point8Blue).tangent();
+        }
+
+        return null;
+
+    }
     //private final LinkedHashMap<BooleanSupplier, Command> witchWichGoalRed;
 
     private Command followLazy(Supplier<Path> pathSupplier) {     // java.util.function.Supplier
@@ -330,8 +388,9 @@ public class CommonPaths {
     public Command commonPathsBlue() {
 
         return sequential(
-                follow(follower, path1Blue()),
+                followLazy(this::path1Blue),
                 drainBalls,
+                //Commands.instant(()->intake.setAllPower(Intake.intakeSpeed)),
                 followLazy(this::path2Blue),
                 followLazy(this::path3Blue),
                 drainBalls,
@@ -343,7 +402,8 @@ public class CommonPaths {
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
                 followLazy(this::path7Blue),
                 //TODO: add automated pathing
-                follow(follower, path8Blue())
+                followLazy(this::path8Blue),
+                Commands.instant(()->intake.setAllPower(0))
 
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
@@ -351,25 +411,58 @@ public class CommonPaths {
     public Command commonPathsBlue_V2() {
 
         return sequential(
+                Commands.instant(() -> {ramp.setRampPosition(FlowerRamp.UP); ramp.update();}),
                 followLazy(this::path1Blue),
                 Commands.instant(() -> position = Pos.ShootingClose),
                 drainBalls,
+                Commands.instant(() -> Constants.foresightConfig.maxPathSpeed.set(.7)),
                 followLazy(this::path2Blue),
+                Commands.instant(() -> Constants.foresightConfig.maxPathSpeed.set(1.0)),
                 followLazy(this::path3Blue),
-                Commands.instant(() -> position = Pos.FlowerFar),
-                shootOrRelocate(5),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::path4Blue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::path5Blue),
+                Commands.instant(() -> position = Pos.ShootingFar),
+                shootOrRelocate(2),
+                //Commands.instant(() -> {ramp.setRampPosition(FlowerRamp.DOWN); ramp.update();}),
+//                waitMs(100),
+//                followLazy(this::path4BlueSpecial),
+//                waitMs(1000),
+//                Commands.instant(() -> {ramp.setRampPosition(FlowerRamp.UP); ramp.update();}),
+                followLazy(this::specialParkBlue)
+//                followLazy(this::path5Blue),
+//                Commands.instant(() -> position = Pos.ShootingClose),
+//                shootOrRelocate(2),
+//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+//                followLazy(this::path6Blue),
+//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+//                followLazy(this::path7Blue),
+//                //TODO: add automated pathing
+//                followLazy(this::path8Blue)
+        ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
+    }
+
+    public Command commonPathsRed_V2() {
+
+        return sequential(
+                followLazy(this::path1Red),
                 Commands.instant(() -> position = Pos.ShootingClose),
-                shootOrRelocate(5),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
-                followLazy(this::path6Blue),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
-                followLazy(this::path7Blue),
-                //TODO: add automated pathing
-                followLazy(this::path8Blue)
+                drainBalls,
+                Commands.instant(() -> Constants.foresightConfig.maxPathSpeed.set(.7)),
+                followLazy(this::path2Red),
+                Commands.instant(() -> Constants.foresightConfig.maxPathSpeed.set(1.0)),
+                followLazy(this::path3Red),
+                Commands.instant(() -> position = Pos.ShootingFar),
+                shootOrRelocate(2)
+//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+//                followLazy(this::path4RedSpecial),
+//                Commands.instant(() -> {ramp.setRampPosition(FlowerRamp.UP); ramp.update();}),
+//                followLazy(this::path5Blue),
+//                Commands.instant(() -> position = Pos.ShootingClose),
+//                shootOrRelocate(2),
+//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
+//                followLazy(this::path6Blue),
+//                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
+//                followLazy(this::path7Blue),
+//                //TODO: add automated pathing
+//                followLazy(this::path8Blue)
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
 
@@ -379,20 +472,21 @@ public class CommonPaths {
         return sequential(
                 followLazy(this::path1Red),
                 drainBalls,
+                Commands.instant(()->intake.setAllPower(Intake.intakeSpeed)),
                 followLazy(this::path2Red),
                 followLazy(this::path3Red),
                 drainBalls,
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
                 followLazy(this::path4Red),
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
                 followLazy(this::path5Red),
                 drainBalls,
-                Commands.instant(() -> ramp.setRampPosition(FlowerRamp.DOWN)),
                 followLazy(this::path6Red),
                 Commands.instant(() -> ramp.setRampPosition(FlowerRamp.UP)),
                 followLazy(this::path7Red),
                 //TODO: add automated pathing
-                follow(follower, path8Red())
+                followLazy(this::path8Red),
+                Commands.instant(()->intake.setAllPower(0))
+
         ).setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
     public Command pathTest() {
@@ -422,30 +516,41 @@ public class CommonPaths {
         }
         return null;
     }
-
-    private Command defer(Supplier<Command> supplier) {
-        final Command[] current = new Command[1];
-        return Command.build()
-                .setStart(() -> {
-                    current[0] = supplier.get();   // fresh instance every start
-                    current[0].start();
-                })
-                .setExecute(() -> {
-                    if (!current[0].done()) current[0].execute();
-                })
-                .setDone(() -> current[0] == null || current[0].done())
-                .setEnd(end -> {
-                    if (current[0] != null) current[0].end(end);
-                });
+    public Command commonPaths_V2(){
+        if(master != null){
+            switch (Master.getTeam()){
+                case RED:
+                    return commonPathsRed_V2();
+                case BLUE:
+                    return commonPathsBlue_V2();
+            }
+        }
+        return null;
     }
+
+
     private Command shootOrRelocate(int attemptsLeft) {
         if (attemptsLeft <= 0) return drainBalls;   // give up and shoot anyway
 
+        BooleanSupplier seesTag = () -> {
+            int u =squinting.seeID();
+            switch (Master.getTeam()){
+                case RED:
+                    return 31 <= u &&  u<=36;
+                case BLUE:
+                    return 39<=u && u<=44;
+            }
+            return false;
+        };
+
         LinkedHashMap<BooleanSupplier, Command> options = new LinkedHashMap<>();
-        options.put(() -> squinting.seeID() >= 0, drainBalls);
+        options.put(seesTag, drainBalls);
         options.put(() -> true,
                 sequential(goToNextGoal(), shootOrRelocate(attemptsLeft - 1)));
-        return branch(options);
+
+        return sequential(
+                race(waitUntil(seesTag), waitMs(500)),  // up to 500 ms to find a tag
+                branch(options));
     }
 
 

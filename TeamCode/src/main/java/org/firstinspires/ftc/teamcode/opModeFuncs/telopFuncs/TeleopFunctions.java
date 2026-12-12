@@ -5,6 +5,7 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.control.AutonPackage;
 import org.firstinspires.ftc.teamcode.control.ShootyBrain;
 import org.firstinspires.ftc.teamcode.control.functionality.MasterTrait;
 import org.firstinspires.ftc.teamcode.subsystems.SensorStuff.ColorSensors;
@@ -29,6 +30,7 @@ public class TeleopFunctions {
   static Squinting squinting;
   static Gate gate;
   static TelemetryManager telemetryManager;
+  static Pollenvectoconf pollenvectoconf;
   private static double driveSpeed;
 
   private enum STATE {LIVING, AGING, DYING}
@@ -39,7 +41,7 @@ public class TeleopFunctions {
   public static void init(MasterTrait master) {
     //TeleopFunctions.master = master;
     follower = master.getFollower();
-    follower.setPose(new Pose(133.53, 53.86, Math.toDegrees(-90)));
+    follower.setPose(AutonPackage.getLastPose());
     CSensors = master.getColorSensors();
     drive = master.getDrivetrain();
     TeleopFunctions.ramp = new FlowerRamp(master.getMaster());
@@ -47,6 +49,7 @@ public class TeleopFunctions {
     TeleopFunctions.intake = master.getIntake();
     TeleopFunctions.shooter = master.getShootyBrain();
     cam = master.getWebcam();
+    pollenvectoconf = master.getPollenvectoconf();
     TeleopFunctions.squinting = master.getSquinter();
     TeleopFunctions.telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
     TeleopFunctions.driveSpeed = 1;
@@ -138,10 +141,10 @@ public class TeleopFunctions {
 
 //      ------EJECT------
     if (master.getOpMode().gamepad1.a) {
-      intake.setRollerPower(-.2);
+      intake.setRollerPower(-.4);
     }
     if (master.getOpMode().gamepad1.b) {
-      intake.setIntakePower(-.2);
+      intake.setIntakePower(-.4);
     }
     if (master.getOpMode().gamepad1.y) {
       shooter.setOverloadNectar(-100.0);
@@ -153,16 +156,16 @@ public class TeleopFunctions {
     }
 //      ------OFFSETS------
     if (master.getOpMode().gamepad2.leftBumperWasPressed()) {
-      pollenvectoconf.pollenOffset -= pollenvectoconf.offsetIncrement;
+      pollenvectoconf.setPollenOffset(-50);
     }
     if (master.getOpMode().gamepad2.leftTriggerWasPressed()) {
-      pollenvectoconf.nectarOffset -= pollenvectoconf.offsetIncrement;
+      pollenvectoconf.setNectarOffset(-50);
     }
     if (master.getOpMode().gamepad2.rightBumperWasPressed()) {
-      pollenvectoconf.pollenOffset += pollenvectoconf.offsetIncrement;
+      pollenvectoconf.setPollenOffset(50);
     }
     if (master.getOpMode().gamepad2.rightTriggerWasPressed()) {
-      pollenvectoconf.nectarOffset += pollenvectoconf.offsetIncrement;
+      pollenvectoconf.setPollenOffset(50);
     }
 
 
@@ -189,8 +192,8 @@ public class TeleopFunctions {
     master.getOpMode().telemetry.addLine("------SHOOTER------");
     master.getOpMode().telemetry.addData("Pollen Vel", shooter.getMortar().getPollenTargetVelocity());
     master.getOpMode().telemetry.addData("Nectar Vel", shooter.getMortar().getNectarTargetVelocity());
-    master.getOpMode().telemetry.addData("Offset (P)", pollenvectoconf.pollenOffset);
-    master.getOpMode().telemetry.addData("Offset (N)", pollenvectoconf.nectarOffset);
+    master.getOpMode().telemetry.addData("Offset (P)", pollenvectoconf.getPollenOffset());
+    master.getOpMode().telemetry.addData("Offset (N)", pollenvectoconf.getNectarOffset());
     master.getOpMode().telemetry.addLine("------WEBCAM------");
     master.getOpMode().telemetry.addData("TagID", squinting.targeting());
     master.getOpMode().telemetry.addData("POS", follower.pose());

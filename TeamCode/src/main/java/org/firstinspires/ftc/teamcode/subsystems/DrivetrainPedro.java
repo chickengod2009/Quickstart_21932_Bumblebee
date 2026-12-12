@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareDevice;
 import org.firstinspires.ftc.teamcode.control.functionality.DefaultUpdate;
 import org.firstinspires.ftc.teamcode.control.functionality.UtilityObject;
 
-public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
+public class DrivetrainPedro extends Drivetrain implements UtilityObject, DefaultUpdate {
 
     //private DcMotor frontLeft, frontRight, backLeft, backRight;
 
@@ -29,7 +29,7 @@ public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
 
 
     public DrivetrainPedro(Master master) {
-        //super(master); extends Drivetrain
+        super(master);
         this.master = master;
 
 
@@ -41,6 +41,7 @@ public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
      * Driver inputs. rx is counter-clockwise positive, so pass the right stick negated.
      * Call every loop.
      */
+    @Override
     public void setDrive(double x, double y) {
         this.x  = deadband(x);
         this.y  = deadband(y);
@@ -54,6 +55,7 @@ public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
 
     int lastPriority =0;
     public final int drivePrior=5;
+    @Override
     public void setAimTurn(double turn, int priority) {
         if (Double.isNaN(turn)) return;
         if(priority == drivePrior) turn =deadband(turn);
@@ -82,7 +84,7 @@ public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
 
     }
 
-
+    @Override
     public void manualUpdate(double xx, double yy, double rrx) {
         setDrive(xx, yy);
         int p;
@@ -90,7 +92,7 @@ public class DrivetrainPedro implements UtilityObject, DefaultUpdate {
         setAimTurn(rrx, p);
         //update();
     }
-
+    @Override
     public void stop() {
         x = y = rx = 0;
         lastPriority=0;

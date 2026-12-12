@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.control.functionality.Testable;
 import org.firstinspires.ftc.teamcode.control.functionality.DefaultUpdate;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.teamcode.control.functionality.OpModeFunctions;
+import org.firstinspires.ftc.teamcode.opModeFuncs.telopFuncs.Pollenvectoconf;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.LimelightLarp.BallSniffer;
 import org.firstinspires.ftc.teamcode.subsystems.LimelightLarp.SauronHandler;
@@ -181,6 +182,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
   public final Webcam webcam;
 
   public final Gate gate;
+  public final Pollenvectoconf pollenvectoconf;
 
 
   public Master(OpMode op, TeamColor color, OpModeFunctions auto){
@@ -193,7 +195,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
 
 
 
-
+    this.pollenvectoconf = new Pollenvectoconf(this);
     this.opmode = op;
 
     this.func =auto;
@@ -205,6 +207,7 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
     this.gate = new Gate(this);
     this.colorSensors = new ColorSensors(this);
     this.shooty = new ShootyBrain(this);
+
 
     this.sauron = new SauronHandler(new TowerOfSauron(this));
 
@@ -334,6 +337,11 @@ public class Master implements Testable, DefaultUpdate, Loggable, MasterTrait {
   @Override
   public Gate getGate(){
     return gate;
+  }
+
+  @Override
+  public Pollenvectoconf getPollenvectoconf() {
+    return this.pollenvectoconf;
   }
 
 
